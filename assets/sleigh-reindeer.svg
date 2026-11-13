@@ -1,0 +1,208 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 140" width="540" height="140" role="img" aria-label="A sleigh pulled by four galloping reindeer">
+  <style>
+    /* Change the colour here (or set the CSS color property on the svg element when inlined) */
+    svg { color: #f4f1ec; }
+    .body, .hoof, .sleigh { fill: currentColor; }
+    line, .antler, .harness, .reins, .runner { stroke: currentColor; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    line { stroke-width: 3.4; }
+    .antler { stroke-width: 2; }
+    .harness { stroke-width: 1.4; opacity: .55; }
+    .reins { stroke-width: 1; opacity: .6; }
+    .runner { stroke-width: 3; }
+    .far { opacity: .6; }
+    .far .far { opacity: 1; }
+
+    .leg-u, .leg-l, .bob, .ride, .spark { transform-box: fill-box; animation: 0.62s linear infinite; }
+    .leg-u { transform-origin: 50% 0%; }
+    .leg-l { transform-origin: 50% 0%; }
+    .front-u { animation-name: frontU; }
+    .front-l { animation-name: frontL; }
+    .hind-u  { animation-name: hindU; }
+    .hind-l  { animation-name: hindL; }
+    .bob  { transform-origin: 50% 50%; animation-name: bob; animation-timing-function: ease-in-out; }
+    .ride { animation: ride 2.4s ease-in-out infinite; }
+    .spark { animation: spark 1.6s ease-out infinite; transform-origin: 50% 50%; }
+
+    @keyframes frontU { 0% { transform: rotate(-48deg) } 50% { transform: rotate(32deg) } 100% { transform: rotate(-48deg) } }
+    @keyframes frontL { 0% { transform: rotate(0deg) } 45% { transform: rotate(8deg) } 70% { transform: rotate(72deg) } 90% { transform: rotate(20deg) } 100% { transform: rotate(0deg) } }
+    @keyframes hindU  { 0% { transform: rotate(38deg) } 50% { transform: rotate(-30deg) } 100% { transform: rotate(38deg) } }
+    @keyframes hindL  { 0% { transform: rotate(10deg) } 22% { transform: rotate(-55deg) } 45% { transform: rotate(-10deg) } 70% { transform: rotate(0deg) } 100% { transform: rotate(10deg) } }
+    @keyframes bob    { 0%,100% { transform: translateY(1.5px) rotate(1.5deg) } 50% { transform: translateY(-2.5px) rotate(-2deg) } }
+    @keyframes ride   { 0%,100% { transform: translateY(0) rotate(0) } 50% { transform: translateY(-3px) rotate(-1.2deg) } }
+    @keyframes spark  { 0% { opacity: 0; transform: scale(.4) } 20% { opacity: .9; transform: scale(1) } 100% { opacity: 0; transform: translateX(-26px) scale(.2) } }
+
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .spark { opacity: 0; } }
+  </style>
+
+  <!-- stardust trail -->
+  <g class="trail">
+    <path class="body spark" style="animation-delay:-0.00s" d="M14,78 l1.6,3.4 l3.4,1.6 l-3.4,1.6 l-1.6,3.4 l-1.6,-3.4 l-3.4,-1.6 l3.4,-1.6z"/><path class="body spark" style="animation-delay:-0.27s" d="M30,62 l1.6,3.4 l3.4,1.6 l-3.4,1.6 l-1.6,3.4 l-1.6,-3.4 l-3.4,-1.6 l3.4,-1.6z"/><path class="body spark" style="animation-delay:-0.54s" d="M6,96 l1.6,3.4 l3.4,1.6 l-3.4,1.6 l-1.6,3.4 l-1.6,-3.4 l-3.4,-1.6 l3.4,-1.6z"/><path class="body spark" style="animation-delay:-0.81s" d="M40,90 l1.6,3.4 l3.4,1.6 l-3.4,1.6 l-1.6,3.4 l-1.6,-3.4 l-3.4,-1.6 l3.4,-1.6z"/><path class="body spark" style="animation-delay:-1.08s" d="M22,108 l1.6,3.4 l3.4,1.6 l-3.4,1.6 l-1.6,3.4 l-1.6,-3.4 l-3.4,-1.6 l3.4,-1.6z"/><path class="body spark" style="animation-delay:-1.35s" d="M48,72 l1.6,3.4 l3.4,1.6 l-3.4,1.6 l-1.6,3.4 l-1.6,-3.4 l-3.4,-1.6 l3.4,-1.6z"/>
+  </g>
+
+  <!-- reins -->
+  <path class="reins" d="M125,55 Q172,91 218,85 Q261,91 305,80 Q349,90 394,84 Q438,90 482,80 M136,66 Q153,96 174,90"/>
+
+  <!-- reindeer: drawn back-to-front -->
+  
+  <g transform="translate(196,92) scale(0.92)">
+    <g class="bob" style="animation-delay:0.00s">
+      <g class="far"><g class="leg-u front-u far" style="animation-delay:0.07s">
+        <line x1="17" y1="3" x2="17" y2="17"/>
+        <g class="leg-l front-l" style="animation-delay:0.07s">
+          <line x1="17" y1="17" x2="17" y2="32"/>
+          <path class="hoof" d="M15.2,32 h4.2 l-0.6,2.4 h-3z"/>
+        </g>
+      </g><g class="leg-u hind-u far" style="animation-delay:0.07s">
+        <line x1="-19" y1="2" x2="-19" y2="16"/>
+        <g class="leg-l hind-l" style="animation-delay:0.07s">
+          <line x1="-19" y1="16" x2="-19" y2="31"/>
+          <path class="hoof" d="M-20.8,31 h4.2 l-0.6,2.4 h-3z"/>
+        </g>
+      </g></g>
+      <path class="body" d="M-30,-2 C-31,-11 -20,-14 -2,-13 C12,-12 22,-14 29,-9 C34,-5 33,5 25,7 L-23,7 C-29,7 -30,3 -30,-2 Z"/>
+      <path class="body" d="M-29,-7 l-6,-4 l1.5,6 z"/>
+      <path class="body" d="M19,-9 C23,-18 27,-25 31,-30 L38,-28 C36,-20 33,-11 31,-4 Z"/>
+      <path class="body" d="M31,-32 C35,-36 42,-35 46,-31 L52,-28.5 C54.5,-26.5 52.5,-24 49,-24 L40,-24.5 C35,-25 31,-28 31,-32 Z"/>
+      <path class="body" d="M34,-33 l-7,-2.5 l5.5,5 z"/>
+      <path class="antler" d="M35,-34 C33,-41 29,-45 25,-49 M32.5,-40.5 l-6.5,0.5 M29.5,-45 l1,-6.5 M38,-34 C40,-41 38.5,-47 35,-53 M39.2,-41 l5,-4.5 M37.6,-47 l-5,-2.5"/>
+      <path class="harness" d="M8,-13 v20 M22,-11 l6,-2"/>
+      <g class="leg-u front-u " style="animation-delay:0.00s">
+        <line x1="21" y1="3" x2="21" y2="17"/>
+        <g class="leg-l front-l" style="animation-delay:0.00s">
+          <line x1="21" y1="17" x2="21" y2="32"/>
+          <path class="hoof" d="M19.2,32 h4.2 l-0.6,2.4 h-3z"/>
+        </g>
+      </g><g class="leg-u hind-u " style="animation-delay:0.00s">
+        <line x1="-15" y1="2" x2="-15" y2="16"/>
+        <g class="leg-l hind-l" style="animation-delay:0.00s">
+          <line x1="-15" y1="16" x2="-15" y2="31"/>
+          <path class="hoof" d="M-16.8,31 h4.2 l-0.6,2.4 h-3z"/>
+        </g>
+      </g>
+    </g>
+  </g>
+  <g transform="translate(282,88) scale(0.95)">
+    <g class="bob" style="animation-delay:-0.18s">
+      <g class="far"><g class="leg-u front-u far" style="animation-delay:-0.11s">
+        <line x1="17" y1="3" x2="17" y2="17"/>
+        <g class="leg-l front-l" style="animation-delay:-0.11s">
+          <line x1="17" y1="17" x2="17" y2="32"/>
+          <path class="hoof" d="M15.2,32 h4.2 l-0.6,2.4 h-3z"/>
+        </g>
+      </g><g class="leg-u hind-u far" style="animation-delay:-0.11s">
+        <line x1="-19" y1="2" x2="-19" y2="16"/>
+        <g class="leg-l hind-l" style="animation-delay:-0.11s">
+          <line x1="-19" y1="16" x2="-19" y2="31"/>
+          <path class="hoof" d="M-20.8,31 h4.2 l-0.6,2.4 h-3z"/>
+        </g>
+      </g></g>
+      <path class="body" d="M-30,-2 C-31,-11 -20,-14 -2,-13 C12,-12 22,-14 29,-9 C34,-5 33,5 25,7 L-23,7 C-29,7 -30,3 -30,-2 Z"/>
+      <path class="body" d="M-29,-7 l-6,-4 l1.5,6 z"/>
+      <path class="body" d="M19,-9 C23,-18 27,-25 31,-30 L38,-28 C36,-20 33,-11 31,-4 Z"/>
+      <path class="body" d="M31,-32 C35,-36 42,-35 46,-31 L52,-28.5 C54.5,-26.5 52.5,-24 49,-24 L40,-24.5 C35,-25 31,-28 31,-32 Z"/>
+      <path class="body" d="M34,-33 l-7,-2.5 l5.5,5 z"/>
+      <path class="antler" d="M35,-34 C33,-41 29,-45 25,-49 M32.5,-40.5 l-6.5,0.5 M29.5,-45 l1,-6.5 M38,-34 C40,-41 38.5,-47 35,-53 M39.2,-41 l5,-4.5 M37.6,-47 l-5,-2.5"/>
+      <path class="harness" d="M8,-13 v20 M22,-11 l6,-2"/>
+      <g class="leg-u front-u " style="animation-delay:-0.18s">
+        <line x1="21" y1="3" x2="21" y2="17"/>
+        <g class="leg-l front-l" style="animation-delay:-0.18s">
+          <line x1="21" y1="17" x2="21" y2="32"/>
+          <path class="hoof" d="M19.2,32 h4.2 l-0.6,2.4 h-3z"/>
+        </g>
+      </g><g class="leg-u hind-u " style="animation-delay:-0.18s">
+        <line x1="-15" y1="2" x2="-15" y2="16"/>
+        <g class="leg-l hind-l" style="animation-delay:-0.18s">
+          <line x1="-15" y1="16" x2="-15" y2="31"/>
+          <path class="hoof" d="M-16.8,31 h4.2 l-0.6,2.4 h-3z"/>
+        </g>
+      </g>
+    </g>
+  </g>
+  <g transform="translate(370,92) scale(0.98)">
+    <g class="bob" style="animation-delay:-0.33s">
+      <g class="far"><g class="leg-u front-u far" style="animation-delay:-0.26s">
+        <line x1="17" y1="3" x2="17" y2="17"/>
+        <g class="leg-l front-l" style="animation-delay:-0.26s">
+          <line x1="17" y1="17" x2="17" y2="32"/>
+          <path class="hoof" d="M15.2,32 h4.2 l-0.6,2.4 h-3z"/>
+        </g>
+      </g><g class="leg-u hind-u far" style="animation-delay:-0.26s">
+        <line x1="-19" y1="2" x2="-19" y2="16"/>
+        <g class="leg-l hind-l" style="animation-delay:-0.26s">
+          <line x1="-19" y1="16" x2="-19" y2="31"/>
+          <path class="hoof" d="M-20.8,31 h4.2 l-0.6,2.4 h-3z"/>
+        </g>
+      </g></g>
+      <path class="body" d="M-30,-2 C-31,-11 -20,-14 -2,-13 C12,-12 22,-14 29,-9 C34,-5 33,5 25,7 L-23,7 C-29,7 -30,3 -30,-2 Z"/>
+      <path class="body" d="M-29,-7 l-6,-4 l1.5,6 z"/>
+      <path class="body" d="M19,-9 C23,-18 27,-25 31,-30 L38,-28 C36,-20 33,-11 31,-4 Z"/>
+      <path class="body" d="M31,-32 C35,-36 42,-35 46,-31 L52,-28.5 C54.5,-26.5 52.5,-24 49,-24 L40,-24.5 C35,-25 31,-28 31,-32 Z"/>
+      <path class="body" d="M34,-33 l-7,-2.5 l5.5,5 z"/>
+      <path class="antler" d="M35,-34 C33,-41 29,-45 25,-49 M32.5,-40.5 l-6.5,0.5 M29.5,-45 l1,-6.5 M38,-34 C40,-41 38.5,-47 35,-53 M39.2,-41 l5,-4.5 M37.6,-47 l-5,-2.5"/>
+      <path class="harness" d="M8,-13 v20 M22,-11 l6,-2"/>
+      <g class="leg-u front-u " style="animation-delay:-0.33s">
+        <line x1="21" y1="3" x2="21" y2="17"/>
+        <g class="leg-l front-l" style="animation-delay:-0.33s">
+          <line x1="21" y1="17" x2="21" y2="32"/>
+          <path class="hoof" d="M19.2,32 h4.2 l-0.6,2.4 h-3z"/>
+        </g>
+      </g><g class="leg-u hind-u " style="animation-delay:-0.33s">
+        <line x1="-15" y1="2" x2="-15" y2="16"/>
+        <g class="leg-l hind-l" style="animation-delay:-0.33s">
+          <line x1="-15" y1="16" x2="-15" y2="31"/>
+          <path class="hoof" d="M-16.8,31 h4.2 l-0.6,2.4 h-3z"/>
+        </g>
+      </g>
+    </g>
+  </g>
+  <g transform="translate(458,88) scale(1.0)">
+    <g class="bob" style="animation-delay:-0.48s">
+      <g class="far"><g class="leg-u front-u far" style="animation-delay:-0.41s">
+        <line x1="17" y1="3" x2="17" y2="17"/>
+        <g class="leg-l front-l" style="animation-delay:-0.41s">
+          <line x1="17" y1="17" x2="17" y2="32"/>
+          <path class="hoof" d="M15.2,32 h4.2 l-0.6,2.4 h-3z"/>
+        </g>
+      </g><g class="leg-u hind-u far" style="animation-delay:-0.41s">
+        <line x1="-19" y1="2" x2="-19" y2="16"/>
+        <g class="leg-l hind-l" style="animation-delay:-0.41s">
+          <line x1="-19" y1="16" x2="-19" y2="31"/>
+          <path class="hoof" d="M-20.8,31 h4.2 l-0.6,2.4 h-3z"/>
+        </g>
+      </g></g>
+      <path class="body" d="M-30,-2 C-31,-11 -20,-14 -2,-13 C12,-12 22,-14 29,-9 C34,-5 33,5 25,7 L-23,7 C-29,7 -30,3 -30,-2 Z"/>
+      <path class="body" d="M-29,-7 l-6,-4 l1.5,6 z"/>
+      <path class="body" d="M19,-9 C23,-18 27,-25 31,-30 L38,-28 C36,-20 33,-11 31,-4 Z"/>
+      <path class="body" d="M31,-32 C35,-36 42,-35 46,-31 L52,-28.5 C54.5,-26.5 52.5,-24 49,-24 L40,-24.5 C35,-25 31,-28 31,-32 Z"/>
+      <path class="body" d="M34,-33 l-7,-2.5 l5.5,5 z"/>
+      <path class="antler" d="M35,-34 C33,-41 29,-45 25,-49 M32.5,-40.5 l-6.5,0.5 M29.5,-45 l1,-6.5 M38,-34 C40,-41 38.5,-47 35,-53 M39.2,-41 l5,-4.5 M37.6,-47 l-5,-2.5"/>
+      <path class="harness" d="M8,-13 v20 M22,-11 l6,-2"/>
+      <g class="leg-u front-u " style="animation-delay:-0.48s">
+        <line x1="21" y1="3" x2="21" y2="17"/>
+        <g class="leg-l front-l" style="animation-delay:-0.48s">
+          <line x1="21" y1="17" x2="21" y2="32"/>
+          <path class="hoof" d="M19.2,32 h4.2 l-0.6,2.4 h-3z"/>
+        </g>
+      </g><g class="leg-u hind-u " style="animation-delay:-0.48s">
+        <line x1="-15" y1="2" x2="-15" y2="16"/>
+        <g class="leg-l hind-l" style="animation-delay:-0.48s">
+          <line x1="-15" y1="16" x2="-15" y2="31"/>
+          <path class="hoof" d="M-16.8,31 h4.2 l-0.6,2.4 h-3z"/>
+        </g>
+      </g>
+    </g>
+  </g>
+
+  <!-- sleigh -->
+  <g class="ride">
+    <!-- sack + driver silhouettes -->
+    <path class="body" d="M62,62 C56,46 66,34 78,38 C86,40 88,50 84,62 Z"/>
+    <path class="body" d="M96,62 C94,52 96,44 102,42 C100,36 104,31 109,32 C114,33 115,39 112,42 C118,45 120,52 118,62 Z"/>
+    <path class="body" d="M103,32 C104,24 112,22 118,27 L113,32 Z"/>
+    <path class="body" d="M112,48 L126,54 L124,57 L110,53 Z"/>
+    <!-- sleigh body -->
+    <path class="sleigh" d="M48,56 C46,44 52,40 58,46 C62,52 70,60 84,60 L128,58 C134,57 138,60 136,66 C132,78 120,86 102,86 L68,86 C56,86 50,72 48,56 Z"/>
+    <!-- runners -->
+    <path class="runner" d="M66,86 v8 M112,86 v8 M50,96 L134,96 C146,96 150,88 145,82 C142,79 138,81 140,85"/>
+  </g>
+</svg>
