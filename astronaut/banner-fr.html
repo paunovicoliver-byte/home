@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy 2027 – jusit</title>
+<style>
+@font-face{font-family:Bungee;src:url(fonts/bungee-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Roboto;font-weight:500;src:url(fonts/roboto-latin-500-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Roboto;font-weight:700;src:url(fonts/roboto-latin-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Roboto;font-weight:900;src:url(fonts/roboto-latin-900-normal.woff2) format("woff2");font-display:swap}
+body{margin:0;background:#0b1128}
+
+/* ---- banner ---- */
+.ny-banner{position:relative;overflow:hidden;height:200px;color:#fff;font-family:Roboto,Arial,sans-serif;
+  background:#0b1128 url(background-smoke.webp) center/cover}
+.ny-banner *{box-sizing:border-box}
+.ny-inner{position:relative;height:100%;max-width:1920px;margin:auto}
+.ny-title{position:absolute;left:4%;top:50%;transform:translateY(-50%);margin:0;
+  font:400 58px/1 Bungee,Impact,sans-serif;color:transparent;-webkit-text-stroke:2px #fff;white-space:nowrap}
+.ny-title span{display:block;line-height:.86}
+.ny-title .year{font-size:78px;line-height:.92}
+.ny-banner drone-astronaut{position:absolute;left:33%;top:-22px;height:680px;width:406px;max-width:none}
+.ny-offer{position:absolute;left:61%;top:0;width:330px;height:100%}
+.ny-phone{position:absolute;left:36px;top:20px;width:172px;height:330px;transform:skewX(-14deg) rotate(-1.5deg);
+  border:4px solid #14141a;border-radius:20px;
+  background:linear-gradient(115deg,#fff0 34%,#ffffff1f 34.3%,#fff0 62%),linear-gradient(168deg,#ff4bb0 4%,#a95bb2 32%,#0a6fb9 56%);
+  box-shadow:4px 1px 0 #2b2b33,7px 2px 0 #d7d9de,9px 3px 0 #55565e,18px 12px 34px #0007}
+.ny-phone img{position:absolute;left:20px;top:118px;width:66px;transform:skewX(4deg)}
+.ny-badge{position:absolute;left:134px;top:13px;width:174px;height:174px;border-radius:50%;background:#3accb8;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0;
+  transform:rotate(-3deg);font-weight:500;font-size:16px;line-height:1.22;text-align:center}
+.ny-badge strong{font-weight:900;font-size:54px;line-height:1;letter-spacing:-1px;margin:1px 0 4px}
+.ny-logo{position:absolute;right:4%;top:50%;transform:translateY(-50%);width:170px}
+
+@media(max-width:1599px){.ny-logo{width:136px}}
+@media(max-width:1279px){
+  .ny-banner drone-astronaut{left:22%}
+  .ny-offer{left:auto;right:19%}
+  .ny-logo{width:120px;right:3%}
+}
+@media(max-width:959px){
+  .ny-phone{display:none}
+  .ny-offer{right:16px;width:174px}.ny-badge{left:0}
+  .ny-title{top:22px;transform:none;left:20px}
+  .ny-title{font-size:46px}.ny-title .year{font-size:62px}
+  .ny-logo{left:22px;right:auto;top:auto;bottom:18px;transform:none;width:92px}
+  .ny-banner drone-astronaut{left:calc(50% - 215px)}
+}
+@media(max-width:599px){
+  .ny-title{left:16px;font-size:32px;-webkit-text-stroke-width:1.5px}.ny-title .year{font-size:43px}
+  .ny-logo{left:17px}
+  .ny-offer{width:132px;right:10px}.ny-badge{width:132px;height:132px;top:34px;font-size:13px}.ny-badge strong{font-size:40px}
+  .ny-banner drone-astronaut{left:calc(50% - 158px);top:-10px;width:263px;height:440px}
+  .ny-banner{background-position:32% center}
+}
+.ny-badge span:last-child{font-size:.9em}  /* longer French line */
+</style>
+</head>
+<body>
+
+<section class="ny-banner" aria-label="Happy 2027">
+  <div class="ny-inner">
+    <drone-astronaut></drone-astronaut>
+    <h2 class="ny-title"><span>Happy</span><span class="year">2027</span></h2>
+    <div class="ny-offer">
+      <div class="ny-phone"><img src="jusit-logo.svg" alt=""></div>
+      <p class="ny-badge"><span>Jusqu’à</span><strong>300.–</strong><span>de rabais sur<br>les mobiles jusit</span></p>
+    </div>
+    <img class="ny-logo" src="jusit-logo.svg" alt="jusit">
+  </div>
+</section>
+<script src="drone-astronaut.js" defer></script>
+
+</body>
+</html>
