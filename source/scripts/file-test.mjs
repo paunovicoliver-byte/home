@@ -1,0 +1,40 @@
+// The exported site must work opened straight from disk (file://).
+import { chromium } from 'playwright-core';
+
+const ROOT = new URL('../../', import.meta.url).pathname.replace(/\/$/, '');
+const exe = process.env.PW_CHROMIUM || '/opt/pw-browsers/chromium';
+const b = await chromium.launch({ executablePath: exe });
+const fails = [];
+const ok = (c, m) => { console.log(c ? '  ✓' : '  ✗', m); if (!c) fails.push(m); };
+const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, locale: 'de-CH' });
+await ctx.addInitScript(() => localStorage.setItem('drveno_consent', JSON.stringify({ analytics: false, marketing: false, v: 1 })));
+const p = await ctx.newPage();
+const errs = [];
+p.on('pageerror', (e) => errs.push(e.message));
+
+await p.goto(`file://${ROOT}/index.html`);
+await p.waitForURL(/\/de\/index\.html$/);
+ok(true, 'root redirects to de/index.html');
+ok(await p.evaluate(() => getComputedStyle(document.querySelector('.site-header')).position === 'sticky'), 'stylesheet loaded (header is sticky)');
+ok(await p.evaluate(() => { const i = document.querySelector('.hero img'); return !!i && i.complete && i.naturalWidth > 0; }), 'hero image loaded');
+ok(await p.evaluate(() => window.dataLayer.some((e) => e && e.event === 'page_view')), 'site.js ran');
+const dirLinks = await p.evaluate(() => [...document.querySelectorAll('a[href]')].map((a) => a.getAttribute('href')).filter((h) => !/^(?:[a-z]+:|#)/i.test(h) && /\/(?:[?#].*)?$/.test(h)));
+ok(dirLinks.length === 0, `every internal link ends in index.html${dirLinks.length ? ' (bad: ' + dirLinks.slice(0, 3).join(', ') + ')' : ''}`);
+await p.locator('.site-header [data-menu-open]').click();
+await p.locator('#site-menu a[href$="fenster/index.html"]').first().click();
+await p.waitForURL(/fenster\/index\.html$/);
+ok(true, 'menu link opens fenster/index.html');
+await p.locator('#site-menu a[data-lang-switch="sr"]').evaluate((a) => a.click());
+await p.waitForURL(/sr\/prozori\/index\.html$/);
+ok((await p.getAttribute('html', 'lang')) === 'sr-Latn-RS', 'language switch to sr/prozori');
+await p.goto(`file://${ROOT}/sr/projekti/prozori-istorijske-biblioteke/index.html`);
+await p.locator('[data-gallery-next]').first().click();
+await p.waitForTimeout(500);
+ok((await p.locator('[data-gallery-pos]').first().textContent()).includes('2'), 'gallery next works');
+await p.goto(`file://${ROOT}/de/projekt-starten/index.html`);
+await p.locator('form[data-enquiry] [data-submit]').click();
+ok(((await p.locator('#form-quote-name-error').textContent()) || '').includes('Bitte'), 'German validation message');
+ok(errs.length === 0, 'no script errors' + (errs.length ? ': ' + errs.join(' | ') : ''));
+await b.close();
+console.log(fails.length ? `\n✗ ${fails.length} file:// failure(s)` : '\n✓ All file:// checks passed');
+process.exit(fails.length ? 1 : 0);
