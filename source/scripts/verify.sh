@@ -10,5 +10,6 @@ node scripts/story.test.mjs | tail -1
 node scripts/collection.test.mjs | tail -1
 node scripts/forms.test.mjs | tail -1
 node scripts/file-test.mjs | tail -1
+node scripts/perf.test.mjs | tail -1
 node scripts/e2e.mjs > /tmp/drveno-e2e.log 2>&1 || { grep -v "  ✓" /tmp/drveno-e2e.log | tail -20; exit 1; }
 tail -1 /tmp/drveno-e2e.log
