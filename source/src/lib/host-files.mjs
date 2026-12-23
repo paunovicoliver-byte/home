@@ -25,6 +25,8 @@ const locales = ['en', 'de', 'sr'];
 
 export async function writeHostFiles(dirUrl) {
   const lines = ['# Generated at build time — see src/lib/host-files.mjs', ''];
+  // The repository root is deployed as-is; never serve the generator or the planning docs.
+  lines.push('/source/*  /404.html  404!', '/docs/*  /404.html  404!', '');
   // Cross-language slug fixes (static pages and their sub-paths).
   for (const lang of locales) {
     for (const r of Object.values(routes)) {

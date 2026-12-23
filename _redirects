@@ -1,5 +1,8 @@
 # Generated at build time — see src/lib/host-files.mjs
 
+/source/*  /404.html  404!
+/docs/*  /404.html  404!
+
 /en/arbeiten/  /en/work/  301
 /en/radovi/  /en/work/  301
 /en/fenster/  /en/windows/  301

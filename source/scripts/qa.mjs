@@ -92,6 +92,9 @@ for (const f of files) {
   if (lang === 'de' && em > 0) warn(rel, `German text uses ${em} em dash(es); use a spaced en dash or rephrase`);
   else if (em > Math.max(1, Math.floor(words / 500))) warn(rel, `${em} em dashes in ${words} words (budget ${Math.max(1, Math.floor(words / 500))})`);
   if (lang === 'de' && /ß/.test(html)) warn(rel, 'German page contains ß (Swiss German uses ss)');
+  // Made-to-order pieces: natural variation is stated as not being a defect.
+  const noFlaws = { en: /not defects/, de: /nicht als Mangel/, sr: /ne smatraju se greškom/ };
+  if (/<p class="unique"/.test(html) && !noFlaws[lang].test(html)) warn(rel, 'wood-variation note lost its "not a defect" claim limit');
 }
 
 // Uniqueness of titles/descriptions within each language (indexable pages).
@@ -126,6 +129,14 @@ for (const [rel, p] of pages) {
 }
 
 const indexable = [...pages.values()].filter((p) => !p.noindex).length;
+{
+  // The repository root is deployed as-is: the generator and planning docs must not be served.
+  const { readFile } = await import('node:fs/promises');
+  const redirects = await readFile(DIST + '_redirects', 'utf8');
+  for (const dir of ['source', 'docs']) if (!new RegExp(`^/${dir}/\\*\\s+/404\\.html\\s+404!`, 'm').test(redirects)) warn('/_redirects', `does not block /${dir}/* with a forced 404`);
+  const readme = await readFile(DIST + 'README.md', 'utf8');
+  if (!/npm run site/.test(readme) || !/source\//.test(readme)) warn('/README.md', 'does not explain editing source/ and running npm run site');
+}
 console.log(`Checked ${pages.size} pages (${indexable} indexable, ${locs.size} in sitemap).`);
 if (errors.length) {
   console.error(errors.join('\n'));
