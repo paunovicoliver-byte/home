@@ -1,0 +1,22 @@
+// npm install && node build.mjs  ->  ../box.glb, ../box-3d.js, ../box.webp
+import { build } from 'esbuild';
+import { createRequire } from 'node:module';
+import { writeFileSync } from 'node:fs';
+const { chromium } = createRequire(import.meta.url)('playwright');
+const out = process.argv[2] || '..';
+const js = await build({ entryPoints: ['model.js'], bundle: true, write: false, format: 'iife' });
+const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+const p = await b.newPage({ viewport: { width: 480, height: 422 }, deviceScaleFactor: 2 });
+p.on('pageerror', e => console.log('page error', e.message));
+await p.setContent('<canvas></canvas>'); await p.addScriptTag({ content: js.outputFiles[0].text });
+const glb = Buffer.from(await p.evaluate(() => window.exportBox()), 'base64');
+writeFileSync('box.glb', glb); writeFileSync(`${out}/box.glb`, glb);
+await build({ entryPoints: ['element.js'], bundle: true, minify: true, format: 'iife', target: 'es2022', loader: { '.glb': 'binary' }, outfile: `${out}/box-3d.js`, legalComments: 'eof' });
+await p.setContent('<style>body{margin:0}box-3d{width:480px!important;max-width:none!important}</style><box-3d></box-3d>');
+await p.addScriptTag({ path: `${out}/box-3d.js` });
+await p.waitForFunction(() => document.querySelector('box-3d').ready);
+const shot = (await p.screenshot({ omitBackground: true })).toString('base64');
+const webp = await p.evaluate(async s => { const i = new Image(); i.src = 'data:image/png;base64,' + s; await i.decode();
+  const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; c.getContext('2d').drawImage(i, 0, 0); return c.toDataURL('image/webp', .88).split(',')[1]; }, shot);
+writeFileSync(`${out}/box.webp`, Buffer.from(webp, 'base64'));
+await b.close();
