@@ -1,11 +1,11 @@
 ---
-import '@fontsource/eb-garamond/500.css';
-import '@fontsource/eb-garamond/500-italic.css';
-import '@fontsource-variable/inter/wght.css';
+import '@fontsource/spectral/500.css';
+import '@fontsource/spectral/500-italic.css';
+import '@fontsource-variable/golos-text/wght.css';
 import '../styles/global.css';
-import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
-import serifLatin from '@fontsource/eb-garamond/files/eb-garamond-latin-500-normal.woff2?url';
-import serifLatinExt from '@fontsource/eb-garamond/files/eb-garamond-latin-ext-500-normal.woff2?url';
+import sansLatin from '@fontsource-variable/golos-text/files/golos-text-latin-wght-normal.woff2?url';
+import serifLatin from '@fontsource/spectral/files/spectral-latin-500-normal.woff2?url';
+import serifLatinExt from '@fontsource/spectral/files/spectral-latin-ext-500-normal.woff2?url';
 import headInline from '../scripts/head-inline.js?raw';
 import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
@@ -96,11 +96,11 @@ const ctx = {
     {ogImageAlt && <meta property="og:image:alt" content={ogImageAlt} />}
     <meta name="twitter:card" content="summary_large_image" />
 
-    <meta name="theme-color" content="#f4efe6" />
+    <meta name="theme-color" content="#e9eae3" />
     <meta name="format-detection" content="telephone=no" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href={serifLatin} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={sansLatin} as="font" type="font/woff2" crossorigin />
     {locale === 'sr' && <link rel="preload" href={serifLatinExt} as="font" type="font/woff2" crossorigin />}
     <slot name="head" />
 

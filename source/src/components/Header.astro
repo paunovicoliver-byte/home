@@ -69,7 +69,7 @@ const secondary: RouteKey[] = ['process', 'switzerland'];
   .site-header {
     position: sticky; top: 0; z-index: 40;
     height: var(--header-h);
-    background: rgb(244 239 230 / 0.94);
+    background: rgb(233 234 227 / 0.94);
     backdrop-filter: saturate(1.2) blur(10px);
     -webkit-backdrop-filter: saturate(1.2) blur(10px);
     border-bottom: 1px solid var(--line);
@@ -113,7 +113,7 @@ const secondary: RouteKey[] = ['process', 'switzerland'];
     margin: 0; padding: 0 0 max(24px, env(safe-area-inset-bottom)); border: 0;
     background: var(--paper); color: var(--ink); overflow-y: auto; overscroll-behavior: contain;
   }
-  .menu::backdrop { background: rgb(28 26 23 / 0.4); }
+  .menu::backdrop { background: rgb(31 38 41 / 0.4); }
   .menu[open] { animation: menu-in 0.35s var(--ease); }
   @keyframes menu-in { from { opacity: 0; transform: translateY(-8px); } }
   @media (prefers-reduced-motion: reduce) { .menu[open] { animation: none; } }
