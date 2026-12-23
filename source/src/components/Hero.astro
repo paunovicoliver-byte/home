@@ -1,84 +1,93 @@
 ---
 /**
- * Full-bleed editorial hero. The image is the LCP element: eager, high
- * fetch priority, never lazy. Optional desktop-only video (see site.heroVideo)
- * loads after the page and never on mobile, Save-Data or reduced motion.
+ * Hero. The image is the LCP element: eager, high fetch priority, never lazy.
+ *
+ * layout="window" (homepage): the photo sits in a window frame on the plaster
+ * wall, divided by glazing bars that draw in once on load; the text stands
+ * beside it on the wall. layout="full": full-bleed photo with a quiet set of
+ * bars and the text over the darkened lower edge (inner pages).
  */
 import Img from './Img.astro';
 import type { ImageMetadata } from 'astro';
-import { site } from '../config/site';
 interface Props {
   image: ImageMetadata;
   alt: string;
   eyebrow?: string;
   title: string;
-  titleTag?: 'h1' | 'p';
   lines?: string[];
   size?: 'full' | 'tall';
-  video?: boolean;
+  layout?: 'window' | 'full';
   brand?: boolean;
+  video?: boolean;
 }
-const { image, alt, eyebrow, title, lines = [], size = 'tall', video = false, brand = false } = Astro.props;
-const v = video ? site.heroVideo : null;
+const { image, alt, eyebrow, title, lines = [], size = 'tall', layout = 'full', brand = false } = Astro.props;
+const cols = layout === 'window' ? [50] : [33.333, 66.666];
+const rows = layout === 'window' ? [36, 70] : [58];
 ---
-<section class:list={['hero', `hero--${size}`]}>
-  <div class="hero__media">
-    <Img src={image} alt={alt} priority sizes="100vw" class="hero__img" />
-    {v && (
-      <video class="hero__video" muted playsinline loop preload="none" aria-hidden="true" data-hero-video data-webm={v.webm} data-mp4={v.mp4}></video>
-    )}
+<section class:list={['hero', `hero--${layout}`, `hero--${size}`]}>
+  <div class="hero__window">
+    <div class="hero__media">
+      <Img src={image} alt={alt} priority sizes={layout === 'window' ? '(min-width: 960px) 56vw, 100vw' : '100vw'} class="hero__img" />
+    </div>
+    <div class="hero__bars" aria-hidden="true">
+      {cols.map((x) => <span class="hero__bar hero__bar--v" style={`--at:${x}%`}></span>)}
+      {rows.map((y) => <span class="hero__bar hero__bar--h" style={`--at:${y}%`}></span>)}
+    </div>
+    {layout === 'full' && <div class="hero__shade" aria-hidden="true"></div>}
   </div>
-  <div class="hero__shade" aria-hidden="true"></div>
-  <div class="container hero__content">
-    {brand ? (
-      <>
-        <p class="hero__brand">DRVENO</p>
-        <h1 class="display hero__title">{title}</h1>
-      </>
-    ) : (
-      <>
-        {eyebrow && <span class="eyebrow hero__eyebrow">{eyebrow}</span>}
-        <h1 class="h1 hero__title">{title}</h1>
-      </>
-    )}
+  <div class="hero__content">
+    {!brand && eyebrow && <p class="hero__eyebrow">{eyebrow}</p>}
+    <h1 class:list={['hero__title', brand ? 'display' : 'h1']}>{title}</h1>
     {lines.length > 0 && <div class="hero__lines">{lines.map((l) => <p>{l}</p>)}</div>}
     <slot />
   </div>
 </section>
-{v && (
-  <script>
-    const el = document.querySelector<HTMLVideoElement>('[data-hero-video]');
-    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-    if (el && matchMedia('(min-width: 1024px) and (prefers-reduced-motion: no-preference)').matches && !conn?.saveData) {
-      addEventListener('load', () => {
-        for (const [type, src] of [['video/webm', el.dataset.webm], ['video/mp4', el.dataset.mp4]] as const) {
-          if (src) el.append(Object.assign(document.createElement('source'), { src, type }));
-        }
-        el.load();
-        el.addEventListener('canplay', () => { el.classList.add('is-ready'); el.play().catch(() => {}); }, { once: true });
-      });
-    }
-  </script>
-)}
+
 <style>
-  .hero {
-    position: relative; isolation: isolate; color: var(--on-dark);
-    display: flex; align-items: flex-end;
-    margin-top: calc(-1 * var(--header-h));
-    background: #2a211b;
-  }
-  .hero--full { min-height: max(560px, 100svh); }
-  .hero--tall { min-height: max(520px, 78svh); }
-  .hero__media, .hero__shade { position: absolute; inset: 0; z-index: -1; }
+  .hero { position: relative; isolation: isolate; }
+
+  /* ---------- Glazing bars ---------- */
+  .hero__window { position: relative; overflow: hidden; background: var(--paper-3); }
+  .hero__media, .hero__bars, .hero__shade { position: absolute; inset: 0; }
   .hero__media :global(picture), .hero__media :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  .hero__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.2s; }
-  .hero__video.is-ready { opacity: 1; }
-  .hero__shade { background: linear-gradient(180deg, rgb(20 16 12 / 0.45) 0%, rgb(20 16 12 / 0.05) 35%, rgb(20 16 12 / 0.2) 55%, rgb(20 16 12 / 0.78) 100%); }
-  .hero__content { padding-top: calc(var(--header-h) + 48px); padding-bottom: clamp(40px, 8vw, 96px); }
-  .hero__brand { font-family: var(--sans); font-size: 0.8125rem; letter-spacing: 0.4em; font-weight: 520; margin-bottom: 1.1rem; }
-  .hero__eyebrow { color: var(--on-dark-muted); }
-  .hero__title { max-width: 14ch; }
-  .hero__lines { margin-top: 1.4rem; font-size: var(--step-1); line-height: 1.5; max-width: 34em; color: #ece6da; }
+  .hero__bars { z-index: 1; pointer-events: none; }
+  .hero__bar { position: absolute; background: var(--lime); box-shadow: 0 0 0 1px rgb(31 38 41 / 0.12), 0 6px 14px -8px rgb(31 38 41 / 0.6); }
+  .hero__bar--v { top: 0; bottom: 0; left: var(--at); width: clamp(7px, 0.9vw, 12px); transform: translateX(-50%); transform-origin: top; }
+  .hero__bar--h { left: 0; right: 0; top: var(--at); height: clamp(7px, 0.9vw, 12px); transform: translateY(-50%); transform-origin: left; }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__bar--v { animation: bar-v 0.7s cubic-bezier(0.3, 0.7, 0.2, 1) 0.15s both; }
+    .hero__bar--h { animation: bar-h 0.7s cubic-bezier(0.3, 0.7, 0.2, 1) 0.45s both; }
+    @keyframes bar-v { from { transform: translateX(-50%) scaleY(0); } to { transform: translateX(-50%) scaleY(1); } }
+    @keyframes bar-h { from { transform: translateY(-50%) scaleX(0); } to { transform: translateY(-50%) scaleX(1); } }
+  }
+
+  /* ---------- Window layout (homepage) ---------- */
+  .hero--window { display: grid; gap: clamp(28px, 4vw, 64px); padding: 0 var(--gutter) clamp(40px, 6vw, 72px); max-width: var(--max); margin-inline: auto; }
+  .hero--window .hero__window { aspect-ratio: 4 / 4.4; border: clamp(10px, 1.3vw, 18px) solid var(--lime); outline: 1px solid var(--line-strong); box-shadow: inset 0 0 0 1px rgb(31 38 41 / 0.25); margin-top: 12px; }
+  .hero--window .hero__content { align-self: end; }
+  .hero--window .hero__title { max-width: 11ch; color: var(--text); }
+  .hero--window .hero__lines { color: var(--text-2); }
+  @media (min-width: 960px) {
+    .hero--window { grid-template-columns: 5fr 7fr; align-items: stretch; min-height: min(calc(100svh - var(--header-h)), 900px); padding-top: 8px; }
+    .hero--window .hero__window { order: 2; aspect-ratio: auto; height: 100%; min-height: 560px; margin-top: 0; }
+    .hero--window .hero__content { order: 1; padding-bottom: 12px; }
+  }
+
+  /* ---------- Full layout (inner pages) ---------- */
+  .hero--full { color: var(--on-dark); margin-top: calc(-1 * var(--header-h)); display: grid; }
+  .hero--full > * { grid-area: 1 / 1; }
+  .hero--full .hero__window { min-height: max(520px, 78svh); }
+  .hero__shade { z-index: 2; background: linear-gradient(180deg, rgb(20 24 26 / 0.45) 0%, rgb(20 24 26 / 0.05) 35%, rgb(20 24 26 / 0.35) 60%, rgb(20 24 26 / 0.86) 100%); }
+  .hero--full .hero__content { z-index: 3; align-self: end; width: 100%; max-width: var(--max); margin-inline: auto; padding: calc(var(--header-h) + 48px) var(--gutter) clamp(40px, 8vw, 96px); }
+  .hero--full .hero__title { max-width: 16ch; }
+  .hero--full .hero__eyebrow { color: var(--on-dark); opacity: 0.9; }
+  .hero--full .hero__lines { color: var(--on-dark); }
+
+  /* ---------- Shared text ---------- */
+  .hero__brand { font-family: var(--serif); font-size: 1.1rem; letter-spacing: 0.3em; margin-bottom: 1rem; color: var(--glass); }
+  .hero__eyebrow { font-size: var(--step--1); font-weight: 500; margin-bottom: 0.9rem; }
+  .hero__lines { margin-top: 1.4rem; font-size: var(--step-1); line-height: 1.5; max-width: 34em; }
   .hero :global(.btn-row) { margin-top: 2rem; }
-  .hero :global(.regions) { margin-top: 1.6rem; color: var(--on-dark-muted); }
+  .hero :global(.regions) { margin-top: 1.4rem; }
+  .hero--full :global(.regions) { color: var(--on-dark); }
 </style>

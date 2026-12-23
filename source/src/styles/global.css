@@ -234,7 +234,7 @@ p { text-wrap: pretty; }
   padding-block: 4px;
   min-height: 0;
 }
-.link-arrow .arrow { width: 16px; height: 16px; transition: transform 0.3s var(--ease); }
+.link-arrow .arrow { display: none; }
 .link-arrow:hover .arrow { transform: translateX(3px); }
 
 /* ---------- Media ---------- */

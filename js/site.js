@@ -521,6 +521,35 @@
     }
   });
 
+  // src/scripts/strip.ts
+  var strip_exports = {};
+  __export(strip_exports, {
+    initStrips: () => initStrips
+  });
+  function initStrips() {
+    document.querySelectorAll("[data-strip]").forEach((list) => {
+      const section = list.closest("section") ?? document;
+      const prev = section.querySelector("[data-strip-prev]");
+      const next = section.querySelector("[data-strip-next]");
+      const step = () => list.firstElementChild?.offsetWidth ?? list.clientWidth * 0.8;
+      const smooth = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+      const update = () => {
+        if (prev) prev.disabled = list.scrollLeft <= 2;
+        if (next) next.disabled = list.scrollLeft + list.clientWidth >= list.scrollWidth - 2;
+      };
+      prev?.addEventListener("click", () => list.scrollBy({ left: -step(), behavior: smooth }));
+      next?.addEventListener("click", () => list.scrollBy({ left: step(), behavior: smooth }));
+      list.addEventListener("scroll", () => requestAnimationFrame(update), { passive: true });
+      addEventListener("resize", update, { passive: true });
+      update();
+    });
+  }
+  var init_strip = __esm({
+    "src/scripts/strip.ts"() {
+      "use strict";
+    }
+  });
+
   // src/scripts/main.ts
   init_analytics();
 
@@ -784,4 +813,5 @@
   if (document.querySelector("[data-gallery]")) Promise.resolve().then(() => (init_gallery(), gallery_exports)).then((m) => m.initGalleries());
   if (document.querySelector("[data-before-after]")) Promise.resolve().then(() => (init_before_after(), before_after_exports)).then((m) => m.initBeforeAfter());
   if (document.querySelector("[data-filters]")) Promise.resolve().then(() => (init_filters(), filters_exports)).then((m) => m.initFilters());
+  if (document.querySelector("[data-strip]")) Promise.resolve().then(() => (init_strip(), strip_exports)).then((m) => m.initStrips());
 })();

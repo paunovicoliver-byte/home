@@ -16,3 +16,4 @@ if (document.querySelector('form[data-enquiry]')) import('./forms').then((m) => 
 if (document.querySelector('[data-gallery]')) import('./gallery').then((m) => m.initGalleries());
 if (document.querySelector('[data-before-after]')) import('./before-after').then((m) => m.initBeforeAfter());
 if (document.querySelector('[data-filters]')) import('./filters').then((m) => m.initFilters());
+if (document.querySelector('[data-strip]')) import('./strip').then((m) => m.initStrips());

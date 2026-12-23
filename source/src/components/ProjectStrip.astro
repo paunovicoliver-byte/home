@@ -1,0 +1,62 @@
+---
+/**
+ * Sideways-scrolling row of projects. Native scroll with snap: swipe on touch,
+ * arrow keys when focused, previous/next buttons for mouse users. A vertical
+ * wheel over the row still scrolls the page (no wheel hijacking).
+ */
+import Img from './Img.astro';
+import Icon from './Icon.astro';
+import type { CollectionEntry } from 'astro:content';
+import type { Locale } from '../i18n/config';
+import { projectPath } from '../lib/pages';
+import { t } from '../i18n/ui';
+interface Props { locale: Locale; projects: CollectionEntry<'projects'>[]; title: string; id: string; moreHref?: string; moreLabel?: string }
+const { locale, projects, title, id, moreHref, moreLabel } = Astro.props;
+const g = t(locale).gallery;
+---
+<section class="project-strip" aria-labelledby={id}>
+  <div class="container project-strip__head">
+    <h2 class="h2" id={id}>{title}</h2>
+    <div class="project-strip__nav">
+      {moreHref && <a class="link-arrow" href={moreHref}>{moreLabel}</a>}
+      <button type="button" class="strip-btn" data-strip-prev aria-controls={`${id}-list`}><Icon name="prev" size={22} /><span class="visually-hidden">{g.previous}</span></button>
+      <button type="button" class="strip-btn" data-strip-next aria-controls={`${id}-list`}><Icon name="next" size={22} /><span class="visually-hidden">{g.next}</span></button>
+    </div>
+  </div>
+  <ul class="project-strip__list" id={`${id}-list`} data-strip tabindex="0" aria-label={title}>
+    {projects.map((p) => {
+      const d = p.data.i18n[locale]!;
+      return (
+        <li class="project-strip__item">
+          <a href={projectPath(locale, p)} class="project-strip__link" data-track="select_project" data-track-project-id={p.id}>
+            <div class="media media--4x3"><Img src={p.data.cover.src} alt={p.data.cover.alt[locale]} ratio={4 / 3} sizes="(min-width: 960px) 40vw, 80vw" /></div>
+            <p class="project-strip__type">{d.type}</p>
+            <h3 class="project-strip__title">{d.title}</h3>
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+</section>
+<style>
+  .project-strip { padding-block: var(--space-section); }
+  .project-strip__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px 24px; margin-bottom: 28px; }
+  .project-strip__nav { display: flex; align-items: center; gap: 8px; }
+  .project-strip__nav .link-arrow { margin-right: 12px; }
+  .strip-btn { width: 48px; height: 48px; display: grid; place-items: center; border: 1px solid var(--line-strong); border-radius: 2px; background: transparent; color: var(--text); cursor: pointer; }
+  .strip-btn:hover:not(:disabled) { background: var(--text); color: var(--bg); }
+  .strip-btn:disabled { opacity: 0.35; cursor: default; }
+  .project-strip__list {
+    list-style: none; margin: 0; padding: 4px var(--gutter) 12px;
+    display: grid; grid-auto-flow: column; grid-auto-columns: min(80vw, 420px); gap: clamp(16px, 2vw, 28px);
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter);
+    overscroll-behavior-x: contain; scrollbar-width: thin;
+  }
+  @media (min-width: 960px) { .project-strip__list { grid-auto-columns: min(38vw, 560px); padding-inline: max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter))); } }
+  .project-strip__list:focus-visible { outline-offset: -2px; }
+  .project-strip__item { scroll-snap-align: start; }
+  .project-strip__link { display: block; text-decoration: none; }
+  .project-strip__type { margin-top: 14px; font-size: var(--step--1); color: var(--glass); }
+  .project-strip__title { margin-top: 4px; font-size: var(--step-2); line-height: 1.15; }
+  .project-strip__link:hover .project-strip__title { color: var(--larch); }
+</style>
