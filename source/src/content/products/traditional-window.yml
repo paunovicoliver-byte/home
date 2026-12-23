@@ -25,10 +25,10 @@ i18n:
   en:
     slug: traditional-wooden-window
     name: Traditional Window
-    summary: Divided panes, slender bars and quiet profiles — a window in the language of older houses, made for homes that want to keep it.
+    summary: "Divided panes, slender bars and quiet profiles: a window in the language of older houses, for homes that want to keep it."
     story:
       - Traditional windows were designed by people who understood how wood behaves. Their proportions, glazing bars and profiles were not decoration; they were the result of careful construction.
-      - We build traditional windows for new and existing houses where that character matters — with the same attention to proportion, and with the details agreed together.
+      - We build traditional windows for new and existing houses where that character matters, with the same attention to proportion and with the details agreed together.
     wood: Oak or larch, selected for straight grain and stability.
     dimensions: Made to measure; divisions and bar widths drawn for your façade.
     finish: Oil, oil-based wax or paint in a colour agreed with you.
@@ -48,10 +48,10 @@ i18n:
   de:
     slug: traditionelles-holzfenster
     name: Traditionelles Fenster
-    summary: Geteilte Scheiben, schlanke Sprossen und ruhige Profile — ein Fenster in der Sprache älterer Häuser, für Häuser, die diese Sprache behalten möchten.
+    summary: "Geteilte Scheiben, schlanke Sprossen und ruhige Profile: ein Fenster in der Sprache älterer Häuser, für Häuser, die diese Sprache behalten möchten."
     story:
       - Traditionelle Fenster wurden von Menschen entworfen, die wussten, wie Holz sich verhält. Proportionen, Sprossen und Profile waren keine Dekoration, sondern das Ergebnis sorgfältiger Konstruktion.
-      - Wir bauen traditionelle Fenster für neue und bestehende Häuser, in denen dieser Charakter zählt — mit derselben Sorgfalt bei den Proportionen und mit Details, die wir gemeinsam festlegen.
+      - Wir bauen traditionelle Fenster für neue und bestehende Häuser, in denen dieser Charakter zählt, mit derselben Sorgfalt bei den Proportionen und mit Details, die wir gemeinsam festlegen.
     wood: Eiche oder Lärche, ausgewählt nach geradem Wuchs und Formstabilität.
     dimensions: Nach Mass; Teilung und Sprossenbreite auf Ihre Fassade abgestimmt.
     finish: Öl, Ölwachs oder Farbe im gemeinsam gewählten Farbton.
@@ -71,10 +71,10 @@ i18n:
   sr:
     slug: tradicionalni-drveni-prozor
     name: Tradicionalni prozor
-    summary: Podeljena stakla, tanke prečke i mirni profili — prozor na jeziku starih kuća, za domove koji žele da ga sačuvaju.
+    summary: "Podeljena stakla, tanke prečke i mirni profili: prozor na jeziku starih kuća, za domove koji žele da ga sačuvaju."
     story:
       - Tradicionalne prozore osmišljavali su ljudi koji su razumeli kako se drvo ponaša. Proporcije, prečke i profili nisu bili ukras, već rezultat promišljene konstrukcije.
-      - Tradicionalne prozore pravimo za nove i postojeće kuće u kojima je taj karakter važan — sa istom pažnjom prema proporcijama i sa detaljima koje dogovaramo zajedno.
+      - Tradicionalne prozore pravimo za nove i postojeće kuće u kojima je taj karakter važan, sa istom pažnjom prema proporcijama i sa detaljima koje dogovaramo zajedno.
     wood: Hrast ili ariš, birani zbog prave žice i stabilnosti.
     dimensions: Po meri; podela i širina prečki crtaju se prema vašoj fasadi.
     finish: Ulje, uljani vosak ili boja u tonu koji zajedno izaberemo.

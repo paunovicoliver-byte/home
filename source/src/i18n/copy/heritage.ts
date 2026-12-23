@@ -2,12 +2,12 @@ const en = {
   meta: {
     title: 'Heritage & Restoration — historic wooden windows | DRVENO',
     description:
-      'Restoration of historic wooden windows and elements for old houses, libraries, schools and public buildings. We first understand construction, profiles and condition — then repair, reproduce or replace.',
+      'Restoration of historic wooden windows and elements for old houses, libraries, schools and public buildings. We first understand construction, profiles and condition, then repair, reproduce or replace.',
   },
   hero: {
     eyebrow: 'Heritage & Restoration',
     title: 'Preserving what deserves to remain.',
-    text: 'Old wooden windows should not automatically be replaced. Many of them were made with a knowledge of wood that is worth keeping — together with the material itself.',
+    text: 'Old wooden windows should not automatically be replaced. Many were made with a knowledge of wood that is worth keeping, and so is the material itself.',
     imageAlt: 'Façade of an older building with a regular rhythm of wooden windows',
   },
   intro: {
@@ -33,9 +33,9 @@ const en = {
     eyebrow: 'Then',
     title: 'Repair, reproduce or replace.',
     items: [
-      { title: 'Repair', text: 'Where the wood is sound, we repair — keeping the original material and the work of those who made it.' },
+      { title: 'Repair', text: 'Where the wood is sound, we repair it and keep the original material and the work of those who made it.' },
       { title: 'Reproduce', text: 'Where parts or whole elements are beyond saving, we reproduce them faithfully, with the same profiles and proportions.' },
-      { title: 'Replace', text: 'Only where it is truly necessary — and then in the same architectural language, so the building keeps its face.' },
+      { title: 'Replace', text: 'Only where it is truly necessary, and then in the same architectural language, so the building keeps its face.' },
     ],
   },
   experience: {
@@ -45,7 +45,7 @@ const en = {
   },
   ehh: {
     title: 'European heritage projects',
-    text: 'Our experience includes work connected with projects supported through the European Heritage Hub Small Grants Scheme — a scheme associated with Europa Nostra, the European Union and the ALIPH Foundation.',
+    text: 'Our experience includes work connected with projects supported through the European Heritage Hub Small Grants Scheme, a scheme associated with Europa Nostra, the European Union and the ALIPH Foundation.',
     note: 'DRVENO is an independent family workshop. This reference describes project experience; it does not imply endorsement by, or an institutional partnership with, any of these organisations.',
   },
   projects: {
@@ -64,12 +64,12 @@ const de: HeritageCopy = {
   meta: {
     title: 'Denkmalpflege & Restaurierung — historische Holzfenster | DRVENO',
     description:
-      'Restaurierung historischer Holzfenster und Bauteile für alte Häuser, Bibliotheken, Schulhäuser und öffentliche Bauten. Zuerst verstehen wir Konstruktion, Profile und Zustand — dann reparieren, rekonstruieren oder ersetzen wir.',
+      'Restaurierung historischer Holzfenster und Bauteile für alte Häuser, Bibliotheken, Schulhäuser und öffentliche Bauten. Zuerst verstehen wir Konstruktion, Profile und Zustand, dann reparieren, rekonstruieren oder ersetzen wir.',
   },
   hero: {
     eyebrow: 'Denkmalpflege & Restaurierung',
     title: 'Erhalten, was bleiben soll.',
-    text: 'Alte Holzfenster sollten nicht einfach ersetzt werden. Viele wurden mit einem Wissen über Holz gebaut, das es wert ist, bewahrt zu werden — zusammen mit dem Material selbst.',
+    text: 'Alte Holzfenster sollten nicht einfach ersetzt werden. Viele wurden mit einem Wissen über Holz gebaut, das es wert ist, bewahrt zu werden, genauso wie das Material selbst.',
     imageAlt: 'Fassade eines älteren Gebäudes mit regelmässiger Reihe von Holzfenstern',
   },
   intro: {
@@ -95,9 +95,9 @@ const de: HeritageCopy = {
     eyebrow: 'Danach',
     title: 'Reparieren, rekonstruieren oder ersetzen.',
     items: [
-      { title: 'Reparieren', text: 'Wo das Holz gesund ist, reparieren wir — und bewahren so das Originalmaterial und die Arbeit derer, die es gebaut haben.' },
+      { title: 'Reparieren', text: 'Wo das Holz gesund ist, reparieren wir und bewahren so das Originalmaterial und die Arbeit derer, die es gebaut haben.' },
       { title: 'Rekonstruieren', text: 'Wo Teile oder ganze Bauteile nicht mehr zu retten sind, bauen wir sie getreu nach, mit denselben Profilen und Proportionen.' },
-      { title: 'Ersetzen', text: 'Nur wo es wirklich nötig ist — und dann in derselben architektonischen Sprache, damit das Gebäude sein Gesicht behält.' },
+      { title: 'Ersetzen', text: 'Nur wo es wirklich nötig ist, und dann in derselben architektonischen Sprache, damit das Gebäude sein Gesicht behält.' },
     ],
   },
   experience: {
@@ -107,7 +107,7 @@ const de: HeritageCopy = {
   },
   ehh: {
     title: 'Europäische Kulturerbe-Projekte',
-    text: 'Zu unserer Erfahrung gehört die Mitarbeit an Projekten, die über das Small Grants Scheme des European Heritage Hub unterstützt wurden — ein Programm, das mit Europa Nostra, der Europäischen Union und der ALIPH-Stiftung verbunden ist.',
+    text: 'Zu unserer Erfahrung gehört die Mitarbeit an Projekten, die über das Small Grants Scheme des European Heritage Hub unterstützt wurden, ein Programm, das mit Europa Nostra, der Europäischen Union und der ALIPH-Stiftung verbunden ist.',
     note: 'DRVENO ist eine unabhängige Familienwerkstatt. Dieser Hinweis beschreibt Projekterfahrung; er bedeutet keine Empfehlung durch diese Organisationen und keine institutionelle Partnerschaft mit ihnen.',
   },
   projects: {
@@ -124,12 +124,12 @@ const sr: HeritageCopy = {
   meta: {
     title: 'Nasleđe i restauracija — istorijski drveni prozori | DRVENO',
     description:
-      'Restauracija istorijskih drvenih prozora i elemenata za stare kuće, biblioteke, škole i javne objekte. Najpre razumemo konstrukciju, profile i stanje — zatim popravljamo, rekonstruišemo ili menjamo.',
+      'Restauracija istorijskih drvenih prozora i elemenata za stare kuće, biblioteke, škole i javne objekte. Najpre razumemo konstrukciju, profile i stanje, a zatim popravljamo, rekonstruišemo ili menjamo.',
   },
   hero: {
     eyebrow: 'Nasleđe i restauracija',
     title: 'Sačuvati ono što zaslužuje da ostane.',
-    text: 'Stare drvene prozore ne treba automatski menjati. Mnogi su napravljeni sa znanjem o drvetu koje vredi sačuvati — zajedno sa samim materijalom.',
+    text: 'Stare drvene prozore ne treba automatski menjati. Mnogi su napravljeni sa znanjem o drvetu koje vredi sačuvati, kao i sam materijal.',
     imageAlt: 'Fasada starije zgrade sa pravilnim ritmom drvenih prozora',
   },
   intro: {
@@ -155,9 +155,9 @@ const sr: HeritageCopy = {
     eyebrow: 'Zatim',
     title: 'Popraviti, rekonstruisati ili zameniti.',
     items: [
-      { title: 'Popravka', text: 'Gde je drvo zdravo, popravljamo — i tako čuvamo originalni materijal i rad onih koji su ga napravili.' },
+      { title: 'Popravka', text: 'Gde je drvo zdravo, popravljamo ga i tako čuvamo originalni materijal i rad onih koji su ga napravili.' },
       { title: 'Rekonstrukcija', text: 'Gde delovi ili celi elementi ne mogu da se spasu, verno ih ponovo izrađujemo, sa istim profilima i proporcijama.' },
-      { title: 'Zamena', text: 'Samo tamo gde je zaista neophodno — i tada istim arhitektonskim jezikom, kako bi zgrada sačuvala svoje lice.' },
+      { title: 'Zamena', text: 'Samo tamo gde je zaista neophodno, i tada istim arhitektonskim jezikom, kako bi zgrada sačuvala svoje lice.' },
     ],
   },
   experience: {
@@ -167,7 +167,7 @@ const sr: HeritageCopy = {
   },
   ehh: {
     title: 'Evropski projekti kulturnog nasleđa',
-    text: 'Naše iskustvo obuhvata rad povezan sa projektima podržanim kroz program malih grantova European Heritage Hub (Small Grants Scheme) — program povezan sa organizacijom Europa Nostra, Evropskom unijom i fondacijom ALIPH.',
+    text: 'Naše iskustvo obuhvata rad povezan sa projektima podržanim kroz program malih grantova European Heritage Hub (Small Grants Scheme), program povezan sa organizacijom Europa Nostra, Evropskom unijom i fondacijom ALIPH.',
     note: 'DRVENO je nezavisna porodična radionica. Ovaj navod opisuje iskustvo na projektima; ne podrazumeva preporuku niti institucionalno partnerstvo sa bilo kojom od ovih organizacija.',
   },
   projects: {

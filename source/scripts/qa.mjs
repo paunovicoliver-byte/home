@@ -84,6 +84,14 @@ for (const f of files) {
   if (lang === 'sr' && !/[čćžšđČĆŽŠĐ]/.test(html)) warn(rel, 'no Serbian diacritics found');
   if (/Ã|â€/.test(html)) warn(rel, 'mojibake detected');
   if (html.includes('wa.me/+')) warn(rel, 'WhatsApp link has a + (wa.me needs digits only)');
+  // Copy checks (unslop): em-dash budget, Swiss German spelling.
+  const mainHtml = (html.match(/<main[^>]*>([\s\S]*)<\/main>/) || [, ''])[1].replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<option[^>]*>[\s\S]*?<\/option>/g, '');
+  const text = mainHtml.replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/g, ' ');
+  const words = text.split(/\s+/).filter(Boolean).length;
+  const em = (text.match(/—/g) || []).length;
+  if (lang === 'de' && em > 0) warn(rel, `German text uses ${em} em dash(es); use a spaced en dash or rephrase`);
+  else if (em > Math.max(1, Math.floor(words / 500))) warn(rel, `${em} em dashes in ${words} words (budget ${Math.max(1, Math.floor(words / 500))})`);
+  if (lang === 'de' && /ß/.test(html)) warn(rel, 'German page contains ß (Swiss German uses ss)');
 }
 
 // Uniqueness of titles/descriptions within each language (indexable pages).

@@ -19,7 +19,7 @@ const en = {
     {
       n: '02',
       title: 'Consultation',
-      text: 'We talk it through — what you need, what the building or room asks for, what is possible.',
+      text: 'We talk through what you need, what the building or room asks for, and what is possible.',
       list: ['Online', 'By telephone', 'By video call', 'In person through our Swiss contact presence'],
     },
     {
@@ -46,7 +46,7 @@ const en = {
     title: 'How long does it take?',
     production: { label: 'Production', value: 'about 1–2 weeks', note: 'after final specifications are confirmed' },
     delivery: { label: 'Delivery', value: 'about 1 more week', note: 'depending on destination and size' },
-    note: 'These are typical times. Complex or larger projects can require longer — we will always tell you honestly before we start.',
+    note: 'These are typical times. Complex or larger projects can take longer, and we will tell you before we start.',
   },
 };
 
@@ -73,7 +73,7 @@ const de: ProcessCopy = {
     {
       n: '02',
       title: 'Beratung',
-      text: 'Wir besprechen alles — was Sie brauchen, was das Gebäude oder der Raum verlangt, was möglich ist.',
+      text: 'Wir besprechen, was Sie brauchen, was das Gebäude oder der Raum verlangt und was möglich ist.',
       list: ['Online', 'Am Telefon', 'Per Videogespräch', 'Persönlich über unseren Kontakt in der Schweiz'],
     },
     {
@@ -100,7 +100,7 @@ const de: ProcessCopy = {
     title: 'Wie lange dauert es?',
     production: { label: 'Fertigung', value: 'rund 1–2 Wochen', note: 'nachdem alle Details festgelegt sind' },
     delivery: { label: 'Lieferung', value: 'etwa 1 weitere Woche', note: 'je nach Bestimmungsort und Grösse' },
-    note: 'Das sind übliche Zeiten. Aufwendige oder grössere Projekte können länger dauern — das sagen wir Ihnen immer offen, bevor wir beginnen.',
+    note: 'Das sind übliche Zeiten. Aufwendige oder grössere Projekte können länger dauern; das sagen wir Ihnen, bevor wir beginnen.',
   },
 };
 
@@ -125,7 +125,7 @@ const sr: ProcessCopy = {
     {
       n: '02',
       title: 'Konsultacija',
-      text: 'Razgovaramo o svemu — šta vam je potrebno, šta zgrada ili prostor traže, šta je moguće.',
+      text: 'Razgovaramo o tome šta vam je potrebno, šta zgrada ili prostor traže i šta je moguće.',
       list: ['Onlajn', 'Telefonom', 'Video pozivom', 'Lično, preko našeg kontakta u Švajcarskoj'],
     },
     {
@@ -152,7 +152,7 @@ const sr: ProcessCopy = {
     title: 'Koliko traje?',
     production: { label: 'Izrada', value: 'oko 1–2 nedelje', note: 'od potvrde konačne specifikacije' },
     delivery: { label: 'Isporuka', value: 'još oko 1 nedelja', note: 'u zavisnosti od odredišta i veličine' },
-    note: 'To su uobičajeni rokovi. Složeniji ili veći projekti mogu da traju duže — o tome vam uvek otvoreno kažemo pre početka.',
+    note: 'To su uobičajeni rokovi. Složeniji ili veći projekti mogu da traju duže, i to vam kažemo pre početka.',
   },
 };
 

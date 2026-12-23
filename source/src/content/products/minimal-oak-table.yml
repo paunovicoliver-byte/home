@@ -20,12 +20,12 @@ i18n:
   en:
     slug: minimal-oak-table
     name: Minimal Oak Table
-    summary: Reduced to what matters — a clean top, slender legs and careful joints. Quiet enough for a modern interior, warm enough to live with.
+    summary: A clean top, slender legs and careful joints, and nothing more. It suits a modern interior and stays warm to live with.
     story:
       - In a minimal piece, nothing can hide. Every joint, every edge and every proportion has to be right, because there is nothing else to look at.
       - We make this table in oak or ash, finished to keep the wood light and its surface pleasant to touch.
     wood: Oak or ash.
-    dimensions: Example 180 × 85 × 74 cm — made to measure.
+    dimensions: Example 180 × 85 × 74 cm, made to measure.
     finish: Light hard-wax oil.
     specs:
       - label: Top
@@ -39,12 +39,12 @@ i18n:
   de:
     slug: schlichter-eichentisch
     name: Schlichter Eichentisch
-    summary: Auf das Wesentliche reduziert — eine klare Platte, schlanke Beine und sorgfältige Verbindungen. Ruhig genug für moderne Räume, warm genug zum Leben.
+    summary: Eine klare Platte, schlanke Beine und sorgfältige Verbindungen, sonst nichts. Er passt in moderne Räume und bleibt warm im Alltag.
     story:
       - Bei einem schlichten Stück kann sich nichts verstecken. Jede Verbindung, jede Kante und jede Proportion muss stimmen, weil es sonst nichts zu sehen gibt.
       - Wir fertigen diesen Tisch in Eiche oder Esche, mit einer Oberfläche, die das Holz hell lässt und sich angenehm anfühlt.
     wood: Eiche oder Esche.
-    dimensions: Beispiel 180 × 85 × 74 cm — nach Mass.
+    dimensions: Beispiel 180 × 85 × 74 cm, nach Mass.
     finish: Helles Hartwachsöl.
     specs:
       - label: Platte
@@ -58,12 +58,12 @@ i18n:
   sr:
     slug: jednostavan-hrastov-sto
     name: Jednostavan hrastov sto
-    summary: Sveden na suštinu — čista ploča, tanke noge i pažljivi spojevi. Dovoljno miran za moderan prostor, dovoljno topao za život.
+    summary: Čista ploča, tanke noge i pažljivi spojevi, i ništa više. Uklapa se u moderan prostor, a ostaje topao za svakodnevni život.
     story:
       - Kod jednostavnog komada ništa ne može da se sakrije. Svaki spoj, svaka ivica i svaka proporcija moraju da budu tačni, jer nema ničeg drugog da odvuče pogled.
       - Ovaj sto pravimo od hrasta ili jasena, sa završnom obradom koja čuva svetlinu drveta i prijatna je na dodir.
     wood: Hrast ili jasen.
-    dimensions: Primer 180 × 85 × 74 cm — po meri.
+    dimensions: Primer 180 × 85 × 74 cm, po meri.
     finish: Svetli tvrdo uljani vosak.
     specs:
       - label: Ploča

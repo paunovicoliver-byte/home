@@ -29,7 +29,7 @@ i18n:
     materials:
       - Solid oak
       - Hard-wax oil
-    seoDescription: A custom solid oak dining table, made by hand for a family home — sized to the room and to the people around it.
+    seoDescription: A custom solid oak dining table, made by hand for a family home and sized to the room and the people around it.
   de:
     slug: eichentisch-fuer-ein-familienhaus
     title: Ein Eichentisch für ein Familienhaus
@@ -45,7 +45,7 @@ i18n:
     materials:
       - Massive Eiche
       - Hartwachsöl
-    seoDescription: Esstisch aus massiver Eiche nach Mass, von Hand für ein Familienhaus gefertigt — abgestimmt auf den Raum und die Menschen daran.
+    seoDescription: Esstisch aus massiver Eiche nach Mass, von Hand für ein Familienhaus gefertigt und auf den Raum und die Menschen daran abgestimmt.
   sr:
     slug: hrastov-sto-za-porodicni-dom
     title: Hrastov sto za porodični dom
@@ -61,4 +61,4 @@ i18n:
     materials:
       - Masivni hrast
       - Tvrdo uljani vosak
-    seoDescription: Trpezarijski sto od masivnog hrasta po meri, ručno izrađen za porodični dom — prilagođen prostoru i ljudima za njim.
+    seoDescription: Trpezarijski sto od masivnog hrasta po meri, ručno izrađen za porodični dom i prilagođen prostoru i ljudima za njim.

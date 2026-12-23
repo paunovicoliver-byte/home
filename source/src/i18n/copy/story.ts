@@ -15,7 +15,7 @@ const en = {
       label: 'Roots',
       title: 'Where it began.',
       text: [
-        'Our founder grew up in Serbia, among houses where wood was simply what things were made of — windows, doors, tables, roofs.',
+        'Our founder grew up in Serbia, among houses where wood was simply what things were made of: windows, doors, tables, roofs.',
         'For him, wood has never been just a construction material. Wood is alive. It ages, it moves, it breathes, and it carries the marks of time.',
       ],
     },
@@ -23,7 +23,7 @@ const en = {
       label: 'Switzerland',
       title: 'Years of learning.',
       text: [
-        'He spent many years living and working in Switzerland, gaining experience across traditional trades — woodworking and stonemasonry among them.',
+        'He spent many years living and working in Switzerland, gaining experience across traditional trades, woodworking and stonemasonry among them.',
         'Switzerland taught him precision, patience and respect for things that are built to last. Those years still shape the way the workshop works today.',
       ],
     },
@@ -49,7 +49,7 @@ const en = {
     title: 'Closer to the material.',
     text: [
       'The family also has its own forest in Serbia. Part of the wood we work with can come from there.',
-      'That creates an unusually close relationship between craftsman and material — from tree to finished object. It is not simply about sustainability. It is about understanding and respecting the material before it ever reaches the workbench.',
+      'That creates an unusually close relationship between craftsman and material, from tree to finished object. He gets to know and respect the material before it ever reaches the workbench.',
     ],
     imageAlt: 'Morning mist between tall tree trunks',
   },
@@ -60,7 +60,7 @@ const en = {
     eyebrow: 'Today',
     title: 'A small workshop, by choice.',
     text: [
-      'We are a family workshop and we intend to stay one. That allows us to make one piece at a time, to know every client, and to say honestly when something is — or is not — a good idea.',
+      'We are a family workshop and we intend to stay one. That allows us to make one piece at a time, to know every client, and to say honestly when something is a good idea and when it is not.',
       'We work for homes in Serbia, Switzerland and across Europe, and for buildings that deserve to keep their character.',
     ],
   },
@@ -85,7 +85,7 @@ const de: StoryCopy = {
       label: 'Wurzeln',
       title: 'Wo alles begann.',
       text: [
-        'Unser Gründer ist in Serbien aufgewachsen, zwischen Häusern, in denen Holz einfach das Material war, aus dem die Dinge gemacht wurden — Fenster, Türen, Tische, Dächer.',
+        'Unser Gründer ist in Serbien aufgewachsen, zwischen Häusern, in denen Holz einfach das Material war, aus dem die Dinge gemacht wurden: Fenster, Türen, Tische, Dächer.',
         'Für ihn war Holz nie nur ein Baustoff. Holz lebt. Es altert, es bewegt sich, es atmet, und es trägt die Spuren der Zeit.',
       ],
     },
@@ -93,7 +93,7 @@ const de: StoryCopy = {
       label: 'Schweiz',
       title: 'Jahre des Lernens.',
       text: [
-        'Viele Jahre lebte und arbeitete er in der Schweiz und sammelte Erfahrung in traditionellen Handwerken — unter anderem im Holzbau und als Steinmetz.',
+        'Viele Jahre lebte und arbeitete er in der Schweiz und sammelte Erfahrung in traditionellen Handwerken, unter anderem im Holzbau und als Steinmetz.',
         'Die Schweiz lehrte ihn Präzision, Geduld und Respekt vor Dingen, die für die Dauer gebaut sind. Diese Jahre prägen die Arbeit der Werkstatt bis heute.',
       ],
     },
@@ -102,7 +102,7 @@ const de: StoryCopy = {
       title: 'Holz statt Kunststoff.',
       text: [
         'Über Jahrzehnte hat er sich bewusst für Holz und gegen Materialien wie Kunststoff entschieden, besonders bei Fenstern.',
-        'Er ist überzeugt, dass die Dinge, die ein Zuhause umgeben, natürlich und reparierbar sein sollten — und mit dem Alter schöner werden dürfen.',
+        'Er ist überzeugt, dass die Dinge, die ein Zuhause umgeben, natürlich und reparierbar sein sollten und mit dem Alter schöner werden dürfen.',
       ],
     },
     {
@@ -119,7 +119,7 @@ const de: StoryCopy = {
     title: 'Näher am Material.',
     text: [
       'Die Familie besitzt zudem einen eigenen Wald in Serbien. Ein Teil des Holzes, mit dem wir arbeiten, kann von dort stammen.',
-      'So entsteht eine ungewöhnlich enge Beziehung zwischen Handwerker und Material — vom Baum bis zum fertigen Stück. Es geht nicht einfach um Nachhaltigkeit. Es geht darum, das Material zu verstehen und zu respektieren, bevor es überhaupt auf die Werkbank kommt.',
+      'So entsteht eine ungewöhnlich enge Beziehung zwischen Handwerker und Material, vom Baum bis zum fertigen Stück. Er lernt das Material kennen und respektieren, bevor es überhaupt auf die Werkbank kommt.',
     ],
     imageAlt: 'Morgennebel zwischen hohen Baumstämmen',
   },
@@ -130,7 +130,7 @@ const de: StoryCopy = {
     eyebrow: 'Heute',
     title: 'Eine kleine Werkstatt, aus Überzeugung.',
     text: [
-      'Wir sind eine Familienwerkstatt und wollen es bleiben. So können wir ein Stück nach dem anderen fertigen, jede Kundin und jeden Kunden kennen und ehrlich sagen, wenn etwas eine gute Idee ist — oder eben nicht.',
+      'Wir sind eine Familienwerkstatt und wollen es bleiben. So können wir ein Stück nach dem anderen fertigen, jede Kundin und jeden Kunden kennen und ehrlich sagen, ob etwas eine gute Idee ist.',
       'Wir arbeiten für Häuser in Serbien, in der Schweiz und in ganz Europa, und für Gebäude, die ihren Charakter behalten sollen.',
     ],
   },
@@ -153,7 +153,7 @@ const sr: StoryCopy = {
       label: 'Koreni',
       title: 'Gde je sve počelo.',
       text: [
-        'Naš osnivač je odrastao u Srbiji, među kućama u kojima je drvo jednostavno bilo materijal od kog se sve pravi — prozori, vrata, stolovi, krovovi.',
+        'Naš osnivač je odrastao u Srbiji, među kućama u kojima je drvo jednostavno bilo materijal od kog se sve pravi: prozori, vrata, stolovi, krovovi.',
         'Za njega drvo nikada nije bilo samo građevinski materijal. Drvo je živo. Stari, pomera se, diše i nosi tragove vremena.',
       ],
     },
@@ -161,7 +161,7 @@ const sr: StoryCopy = {
       label: 'Švajcarska',
       title: 'Godine učenja.',
       text: [
-        'Dugo je živeo i radio u Švajcarskoj, sticući iskustvo u tradicionalnim zanatima — između ostalog u stolarstvu i klesarstvu.',
+        'Dugo je živeo i radio u Švajcarskoj, sticući iskustvo u tradicionalnim zanatima, između ostalog u stolarstvu i klesarstvu.',
         'Švajcarska ga je naučila preciznosti, strpljenju i poštovanju prema stvarima koje se grade da traju. Te godine i danas oblikuju način rada radionice.',
       ],
     },
@@ -187,7 +187,7 @@ const sr: StoryCopy = {
     title: 'Bliže materijalu.',
     text: [
       'Porodica ima i sopstvenu šumu u Srbiji. Deo drveta sa kojim radimo može da potiče odatle.',
-      'Tako nastaje neuobičajeno blizak odnos između majstora i materijala — od stabla do gotovog predmeta. Ne radi se samo o održivosti. Radi se o tome da materijal razumemo i poštujemo pre nego što uopšte stigne na radni sto.',
+      'Tako nastaje neuobičajeno blizak odnos između majstora i materijala, od stabla do gotovog predmeta. Materijal upoznaje i poštuje pre nego što uopšte stigne na radni sto.',
     ],
     imageAlt: 'Jutarnja magla između visokih stabala',
   },
@@ -198,7 +198,7 @@ const sr: StoryCopy = {
     eyebrow: 'Danas',
     title: 'Mala radionica, po izboru.',
     text: [
-      'Mi smo porodična radionica i želimo to da ostanemo. Tako možemo da pravimo komad po komad, da poznajemo svakog klijenta i da iskreno kažemo kada nešto jeste — ili nije — dobra ideja.',
+      'Mi smo porodična radionica i želimo to da ostanemo. Tako možemo da pravimo komad po komad, da poznajemo svakog klijenta i da iskreno kažemo da li je nešto dobra ideja.',
       'Radimo za domove u Srbiji, Švajcarskoj i širom Evrope, i za zgrade koje zaslužuju da sačuvaju svoj karakter.',
     ],
   },

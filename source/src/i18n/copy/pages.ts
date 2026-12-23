@@ -9,7 +9,7 @@ const en = {
     },
     eyebrow: 'Work',
     title: 'A curated collection.',
-    text: 'These pieces are not stock. They are starting points — each one made to order, to your dimensions, in the wood and finish we agree on together.',
+    text: 'Each of these pieces is a starting point. We make it to order, to your dimensions, in the wood and finish we agree on together.',
     categoriesTitle: 'Categories',
     collectionTitle: 'Pieces',
     otherTitle: 'Have something else in mind?',
@@ -19,7 +19,7 @@ const en = {
     meta: {
       title: 'Projects — windows, restoration, tables and doors | DRVENO',
       description:
-        'Selected projects by DRVENO: historic windows for public buildings, restoration of old houses, tables and doors — each made by hand in our workshop in Serbia.',
+        'Selected projects by DRVENO: historic windows for public buildings, restoration of old houses, tables and doors, each made by hand in our workshop in Serbia.',
     },
     eyebrow: 'Projects',
     title: 'Work, one project at a time.',
@@ -39,7 +39,7 @@ const en = {
     meta: {
       title: 'Start a project — tell us your idea | DRVENO',
       description:
-        "Tell us what you would like us to build or restore. You don't need a finished drawing — a photo, a sketch or a few measurements are enough to begin.",
+        "Tell us what you would like us to build or restore. You don't need a finished drawing: a photo, a sketch or a few measurements are enough to begin.",
     },
     eyebrow: 'Start a project',
     title: 'What would you like us to build?',
@@ -101,7 +101,7 @@ const de: PagesCopy = {
     },
     eyebrow: 'Arbeiten',
     title: 'Eine kuratierte Auswahl.',
-    text: 'Diese Stücke sind keine Lagerware. Sie sind Ausgangspunkte — jedes wird auf Bestellung gefertigt, nach Ihren Massen, im Holz und mit der Oberfläche, die wir gemeinsam festlegen.',
+    text: 'Jedes dieser Stücke ist ein Ausgangspunkt. Wir fertigen es auf Bestellung, nach Ihren Massen, im Holz und mit der Oberfläche, die wir gemeinsam festlegen.',
     categoriesTitle: 'Kategorien',
     collectionTitle: 'Stücke',
     otherTitle: 'Sie haben etwas anderes im Sinn?',
@@ -111,7 +111,7 @@ const de: PagesCopy = {
     meta: {
       title: 'Projekte — Fenster, Restaurierung, Tische und Türen | DRVENO',
       description:
-        'Ausgewählte Projekte von DRVENO: historische Fenster für öffentliche Bauten, Restaurierung alter Häuser, Tische und Türen — jedes von Hand gefertigt in unserer Werkstatt in Serbien.',
+        'Ausgewählte Projekte von DRVENO: historische Fenster für öffentliche Bauten, Restaurierung alter Häuser, Tische und Türen, jedes von Hand gefertigt in unserer Werkstatt in Serbien.',
     },
     eyebrow: 'Projekte',
     title: 'Ein Projekt nach dem anderen.',
@@ -131,11 +131,11 @@ const de: PagesCopy = {
     meta: {
       title: 'Projekt starten — erzählen Sie uns Ihre Idee | DRVENO',
       description:
-        'Erzählen Sie uns, was wir für Sie bauen oder restaurieren dürfen. Sie brauchen keinen fertigen Plan — ein Foto, eine Skizze oder ein paar Masse genügen für den Anfang.',
+        'Erzählen Sie uns, was wir für Sie bauen oder restaurieren dürfen. Sie brauchen keinen fertigen Plan: Ein Foto, eine Skizze oder ein paar Masse genügen für den Anfang.',
     },
     eyebrow: 'Projekt starten',
     title: 'Was dürfen wir für Sie bauen?',
-    text: 'Sie brauchen keinen fertigen Plan. Erzählen Sie uns, was Sie im Sinn haben, fügen Sie ein Foto oder eine Skizze hinzu, wenn Sie eines haben — den Rest besprechen wir gemeinsam.',
+    text: 'Sie brauchen keinen fertigen Plan. Erzählen Sie uns, was Sie im Sinn haben, fügen Sie ein Foto oder eine Skizze hinzu, wenn Sie eines haben. Den Rest besprechen wir gemeinsam.',
     asideTitle: 'Wie es weitergeht',
     aside: [
       'Wir lesen jede Anfrage persönlich.',
@@ -191,7 +191,7 @@ const sr: PagesCopy = {
     },
     eyebrow: 'Radovi',
     title: 'Pažljivo odabrana kolekcija.',
-    text: 'Ovi komadi nisu na lageru. Oni su polazne tačke — svaki se pravi po porudžbini, po vašim merama, od drveta i sa završnom obradom koje zajedno dogovorimo.',
+    text: 'Svaki od ovih komada je polazna tačka. Pravimo ga po porudžbini, po vašim merama, od drveta i sa završnom obradom koje zajedno dogovorimo.',
     categoriesTitle: 'Kategorije',
     collectionTitle: 'Komadi',
     otherTitle: 'Imate nešto drugo na umu?',
@@ -201,7 +201,7 @@ const sr: PagesCopy = {
     meta: {
       title: 'Projekti — prozori, restauracija, stolovi i vrata | DRVENO',
       description:
-        'Izabrani projekti radionice DRVENO: istorijski prozori za javne objekte, restauracija starih kuća, stolovi i vrata — sve ručno izrađeno u našoj radionici u Srbiji.',
+        'Izabrani projekti radionice DRVENO: istorijski prozori za javne objekte, restauracija starih kuća, stolovi i vrata, sve ručno izrađeno u našoj radionici u Srbiji.',
     },
     eyebrow: 'Projekti',
     title: 'Projekat po projekat.',
@@ -221,7 +221,7 @@ const sr: PagesCopy = {
     meta: {
       title: 'Pokrenite projekat — podelite svoju ideju | DRVENO',
       description:
-        'Recite nam šta želite da napravimo ili obnovimo. Nije vam potreban gotov nacrt — fotografija, skica ili nekoliko mera dovoljni su za početak.',
+        'Recite nam šta želite da napravimo ili obnovimo. Nije vam potreban gotov nacrt: fotografija, skica ili nekoliko mera dovoljni su za početak.',
     },
     eyebrow: 'Pokrenite projekat',
     title: 'Šta želite da napravimo za vas?',

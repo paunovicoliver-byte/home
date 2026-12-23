@@ -7,7 +7,7 @@ const en = {
   hero: {
     eyebrow: 'DRVENO Switzerland',
     title: 'Made in Serbia. Discussed in Switzerland.',
-    text: 'Our founder lived and worked in Switzerland for many years. Switzerland remains an important part of the DRVENO story — and the place where many of our conversations begin.',
+    text: 'Our founder lived and worked in Switzerland for many years. Switzerland remains an important part of the DRVENO story, and many of our conversations begin there.',
     imageAlt: 'Layered mountain ridges in soft grey light',
   },
   intro: {
@@ -24,7 +24,7 @@ const en = {
       { title: 'Initial contact in Switzerland', text: 'A Swiss-based first point of contact for your enquiry.' },
       { title: 'Project consultation', text: 'We discuss your windows, doors, table or idea, and what the building asks for.' },
       { title: 'Online consultation', text: 'By video call or telephone, whenever it suits you.' },
-      { title: 'Project discussion', text: 'Dimensions, wood, finish, construction and details — agreed before production begins.' },
+      { title: 'Project discussion', text: 'We agree dimensions, wood, finish, construction and details before production begins.' },
       { title: 'Delivery coordination', text: 'We organise the delivery from Serbia to your address in Switzerland.' },
       { title: 'Communication throughout', text: 'You will know how your piece is progressing, from the workbench to your door.' },
     ],
@@ -55,7 +55,7 @@ const de: SwitzerlandCopy = {
   hero: {
     eyebrow: 'DRVENO Schweiz',
     title: 'Gefertigt in Serbien. Besprochen in der Schweiz.',
-    text: 'Unser Gründer hat viele Jahre in der Schweiz gelebt und gearbeitet. Die Schweiz ist ein wichtiger Teil der Geschichte von DRVENO geblieben — und der Ort, an dem viele unserer Gespräche beginnen.',
+    text: 'Unser Gründer hat viele Jahre in der Schweiz gelebt und gearbeitet. Die Schweiz ist ein wichtiger Teil der Geschichte von DRVENO geblieben, und viele unserer Gespräche beginnen dort.',
     imageAlt: 'Gestaffelte Bergketten in weichem, grauem Licht',
   },
   intro: {
@@ -70,11 +70,11 @@ const de: SwitzerlandCopy = {
     title: 'Vom ersten Gespräch bis zur Lieferung.',
     items: [
       { title: 'Erster Kontakt in der Schweiz', text: 'Eine Ansprechperson in der Schweiz für Ihre Anfrage.' },
-      { title: 'Projektberatung', text: 'Wir besprechen Ihre Fenster, Türen, Ihren Tisch oder Ihre Idee — und was das Gebäude verlangt.' },
+      { title: 'Projektberatung', text: 'Wir besprechen Ihre Fenster, Türen, Ihren Tisch oder Ihre Idee und was das Gebäude verlangt.' },
       { title: 'Online-Beratung', text: 'Per Videogespräch oder Telefon, wann es Ihnen passt.' },
-      { title: 'Projektbesprechung', text: 'Masse, Holz, Oberfläche, Konstruktion und Details — abgestimmt, bevor die Fertigung beginnt.' },
+      { title: 'Projektbesprechung', text: 'Masse, Holz, Oberfläche, Konstruktion und Details stimmen wir ab, bevor die Fertigung beginnt.' },
       { title: 'Koordination der Lieferung', text: 'Wir organisieren die Lieferung von Serbien an Ihre Adresse in der Schweiz.' },
-      { title: 'Begleitung während der Fertigung', text: 'Sie wissen, wie Ihr Stück vorankommt — von der Werkbank bis vor Ihre Tür.' },
+      { title: 'Begleitung während der Fertigung', text: 'Sie wissen, wie Ihr Stück vorankommt, von der Werkbank bis vor Ihre Tür.' },
     ],
   },
   practical: {
@@ -101,7 +101,7 @@ const sr: SwitzerlandCopy = {
   hero: {
     eyebrow: 'DRVENO Švajcarska',
     title: 'Izrađeno u Srbiji. Dogovoreno u Švajcarskoj.',
-    text: 'Naš osnivač je dugo živeo i radio u Švajcarskoj. Švajcarska je ostala važan deo priče o radionici DRVENO — i mesto gde počinju mnogi naši razgovori.',
+    text: 'Naš osnivač je dugo živeo i radio u Švajcarskoj. Švajcarska je ostala važan deo priče o radionici DRVENO, i tamo počinju mnogi naši razgovori.',
     imageAlt: 'Planinski venci u mekom sivom svetlu',
   },
   intro: {
@@ -116,11 +116,11 @@ const sr: SwitzerlandCopy = {
     title: 'Od prvog razgovora do isporuke.',
     items: [
       { title: 'Prvi kontakt u Švajcarskoj', text: 'Osoba za kontakt u Švajcarskoj za vaš upit.' },
-      { title: 'Konsultacije o projektu', text: 'Razgovaramo o vašim prozorima, vratima, stolu ili ideji — i o tome šta zgrada traži.' },
+      { title: 'Konsultacije o projektu', text: 'Razgovaramo o vašim prozorima, vratima, stolu ili ideji i o tome šta zgrada traži.' },
       { title: 'Onlajn konsultacije', text: 'Video pozivom ili telefonom, kada vama odgovara.' },
-      { title: 'Dogovor o projektu', text: 'Mere, drvo, završna obrada, konstrukcija i detalji — dogovoreni pre početka izrade.' },
+      { title: 'Dogovor o projektu', text: 'Mere, drvo, završnu obradu, konstrukciju i detalje dogovaramo pre početka izrade.' },
       { title: 'Organizacija isporuke', text: 'Organizujemo isporuku iz Srbije na vašu adresu u Švajcarskoj.' },
-      { title: 'Komunikacija tokom izrade', text: 'Znaćete kako napreduje vaš komad — od radnog stola do vaših vrata.' },
+      { title: 'Komunikacija tokom izrade', text: 'Znaćete kako napreduje vaš komad, od radnog stola do vaših vrata.' },
     ],
   },
   practical: {

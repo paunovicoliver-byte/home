@@ -38,8 +38,8 @@ i18n:
     summary: Surveying, repairing and reproducing the wooden windows of a public library, so the building could keep its original character.
     type: Heritage windows · Public building
     story:
-      - Library windows are made for light and for long days of reading. The originals in this building had served for generations — some were still sound, others had reached the end of their life.
-      - We approached the façade window by window, deciding in each case whether to repair, to reproduce, or — only where unavoidable — to replace.
+      - Library windows are made for light and for long days of reading. The originals in this building had served for generations. Some were still sound; others had reached the end of their life.
+      - We approached the façade window by window, deciding in each case whether to repair or reproduce it, and replaced a window only where that was unavoidable.
     challenge:
       - Several windows had decayed bottom rails and loose joints, while their profiles and proportions were an essential part of the façade.
     approach:
@@ -49,15 +49,15 @@ i18n:
       - Solid timber matched to the originals
       - Traditional joinery
       - Finish agreed with the project team
-    seoDescription: Restoration and reproduction of the historic wooden windows of a public library — surveyed, repaired and rebuilt by hand by DRVENO.
+    seoDescription: Restoration and reproduction of the historic wooden windows of a public library, surveyed, repaired and rebuilt by hand by DRVENO.
   de:
     slug: fenster-historische-bibliothek
     title: Fenster für eine historische Bibliothek
     summary: Aufnahme, Reparatur und Nachbau der Holzfenster einer öffentlichen Bibliothek, damit das Gebäude seinen ursprünglichen Charakter behält.
     type: Historische Fenster · Öffentlicher Bau
     story:
-      - Bibliotheksfenster sind für Licht und lange Lesetage gemacht. Die Originale in diesem Gebäude hatten Generationen gedient — einige waren noch gesund, andere am Ende ihrer Lebensdauer.
-      - Wir gingen Fenster für Fenster vor und entschieden jeweils, ob repariert, nachgebaut oder — nur wo unvermeidlich — ersetzt wird.
+      - Bibliotheksfenster sind für Licht und lange Lesetage gemacht. Die Originale in diesem Gebäude hatten Generationen gedient. Einige waren noch gesund, andere am Ende ihrer Lebensdauer.
+      - Wir gingen Fenster für Fenster vor und entschieden jeweils, ob repariert oder nachgebaut wird. Ersetzt haben wir nur, wo es unvermeidlich war.
     challenge:
       - Bei mehreren Fenstern waren die unteren Rahmenhölzer morsch und die Verbindungen lose, während Profile und Proportionen ein wesentlicher Teil der Fassade waren.
     approach:
@@ -67,15 +67,15 @@ i18n:
       - Massivholz passend zu den Originalen
       - Traditionelle Holzverbindungen
       - Oberfläche in Absprache mit dem Projektteam
-    seoDescription: Restaurierung und Nachbau der historischen Holzfenster einer öffentlichen Bibliothek — aufgenommen, repariert und von Hand neu gebaut von DRVENO.
+    seoDescription: Restaurierung und Nachbau der historischen Holzfenster einer öffentlichen Bibliothek, von DRVENO aufgenommen, repariert und von Hand neu gebaut.
   sr:
     slug: prozori-istorijske-biblioteke
     title: Prozori za istorijsku biblioteku
     summary: Snimanje, popravka i rekonstrukcija drvenih prozora javne biblioteke, kako bi zgrada sačuvala svoj izvorni karakter.
     type: Istorijski prozori · Javni objekat
     story:
-      - Prozori biblioteke napravljeni su za svetlo i za duge dane čitanja. Originali u ovoj zgradi služili su generacijama — neki su još bili zdravi, drugi su došli do kraja svog veka.
-      - Fasadi smo pristupili prozor po prozor, odlučujući u svakom slučaju da li da popravimo, rekonstruišemo ili — samo tamo gde je neizbežno — zamenimo.
+      - Prozori biblioteke napravljeni su za svetlo i za duge dane čitanja. Originali u ovoj zgradi služili su generacijama. Neki su još bili zdravi, a drugi su došli do kraja svog veka.
+      - Fasadi smo pristupili prozor po prozor, odlučujući u svakom slučaju da li da ga popravimo ili rekonstruišemo. Menjali smo samo tamo gde je to bilo neizbežno.
     challenge:
       - Kod više prozora donji delovi okvira bili su truli, a spojevi labavi, dok su profili i proporcije bili suštinski deo fasade.
     approach:
@@ -85,4 +85,4 @@ i18n:
       - Masivno drvo usklađeno sa originalima
       - Tradicionalni spojevi
       - Završna obrada dogovorena sa projektnim timom
-    seoDescription: Restauracija i rekonstrukcija istorijskih drvenih prozora javne biblioteke — snimljeni, popravljeni i ručno izrađeni u radionici DRVENO.
+    seoDescription: Restauracija i rekonstrukcija istorijskih drvenih prozora javne biblioteke, koje je radionica DRVENO snimila, popravila i ručno izradila.
