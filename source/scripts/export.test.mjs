@@ -20,7 +20,7 @@ execFileSync('node', ['scripts/export.mjs', out], { stdio: 'pipe' });
 for (const f of ['source/keep.txt', 'docs/keep.md', 'README.md', '.claude/k'])
   assert.ok(existsSync(join(out, f)), `unmanaged ${f} must survive`);
 assert.ok(!existsSync(join(out, 'en', 'stale.html')), 'stale managed file must be removed');
-for (const f of ['index.html', '404.html', 'en/index.html', 'de/fenster/index.html', 'sr/prozori/index.html', 'js/site.js', 'css/site.css', 'sitemap.xml', 'robots.txt', '_redirects', '_headers', '.nojekyll'])
+for (const f of ['favicon.svg', 'index.html', '404.html', 'en/index.html', 'de/fenster/index.html', 'sr/prozori/index.html', 'js/site.js', 'css/site.css', 'sitemap.xml', 'robots.txt', '_redirects', '_headers', '.nojekyll'])
   assert.ok(existsSync(join(out, f)), `managed ${f} must exist`);
 assert.ok(!existsSync(join(out, '_astro')), '_astro must be renamed to assets');
 const html = readFileSync(join(out, 'de/fenster/index.html'), 'utf8');
