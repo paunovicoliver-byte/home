@@ -1,0 +1,121 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Img from '../components/Img.astro';
+import SectionHead from '../components/SectionHead.astro';
+import CategoryGrid from '../components/CategoryGrid.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import ProjectStrip from '../components/ProjectStrip.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { home } from '../i18n/copy/home';
+import { t } from '../i18n/ui';
+import { path } from '../i18n/routes';
+import { getProjects, entryLocales, type PageEntry } from '../lib/pages';
+import { webPage } from '../lib/schema';
+import { originOf } from '../lib/seo';
+import heroImg from '../assets/images/hero-workshop.jpg';
+import windowsImg from '../assets/images/window-traditional.jpg';
+import heritageImg from '../assets/images/heritage-facade.jpg';
+
+interface Props { page: Extract<PageEntry, { kind: 'static' }> }
+const { page } = Astro.props;
+const { locale } = page;
+const c = home[locale];
+const tt = t(locale);
+const origin = originOf(Astro.site);
+const url = new URL(page.path, origin).href;
+const projects = (await getProjects()).filter((p) => entryLocales(p.data).includes(locale));
+const schema = [webPage(origin, locale, { url, name: c.meta.title, description: c.meta.description })];
+---
+<Base locale={locale} pageType="home" title={c.meta.title} description={c.meta.description} alternates={page.alternates}
+  schema={schema} currentNav="home" ogImage={heroImg} ogImageAlt={c.hero.imageAlt}>
+  <Hero image={heroImg} alt={c.hero.imageAlt} title={c.hero.title} lines={c.hero.lines} layout="window" brand>
+    <div class="btn-row">
+      <a class="btn" href={path(locale, 'start')} data-track="start_project" data-track-location="hero">{tt.cta.startProject}</a>
+      <a class="btn btn--ghost" href={path(locale, 'work')} data-track="discover_work" data-track-location="hero">{tt.cta.discoverWork}</a>
+    </div>
+    <p class="regions">{tt.brand.regions}</p>
+  </Hero>
+
+  <section class="facts" aria-label={c.intro.eyebrow}>
+    <div class="container">
+      <ul class="facts__list">
+        {c.facts.map((f) => <li>{f}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section cats-section" aria-labelledby="h-cats">
+    <div class="container">
+      <div class="head-block">
+        <h2 class="h2" id="h-cats">{c.categories.title}</h2>
+        <p class="lead">{c.categories.text}</p>
+      </div>
+      <CategoryGrid locale={locale} />
+    </div>
+  </section>
+
+  <section class="section section--alt windows-feature" aria-labelledby="h-windows">
+    <div class="container windows-feature__grid">
+      <div class="media windows-feature__media"><Img src={windowsImg} alt={tt.categories.windows} ratio={4 / 5} sizes="(min-width: 960px) 46vw, 100vw" /></div>
+      <div class="windows-feature__text">
+        <h2 class="h1" id="h-windows">{c.windows.title}</h2>
+        <div class="prose">{c.windows.text.map((p) => <p>{p}</p>)}</div>
+        <div class="btn-row">
+          <a class="btn" href={`${path(locale, 'start')}?type=windows`} data-track="start_project" data-track-location="home_windows">{tt.cta.discussWindows}</a>
+          <a class="btn btn--ghost" href={path(locale, 'windows')}>{c.windows.more}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section heritage-row" aria-labelledby="h-heritage">
+    <div class="container heritage-row__grid">
+      <div class="heritage-row__text">
+        <h2 class="h2" id="h-heritage">{c.heritage.title}</h2>
+        <p class="lead">{c.heritage.text}</p>
+        <a class="link-arrow" href={path(locale, 'heritage')}>{c.heritage.more}</a>
+      </div>
+      <div class="media heritage-row__media"><Img src={heritageImg} alt="" ratio={3 / 2} sizes="(min-width: 960px) 54vw, 100vw" /></div>
+    </div>
+  </section>
+
+  {projects.length > 0 && (
+    <ProjectStrip locale={locale} projects={projects} title={c.projects.title} id="h-projects" moreHref={path(locale, 'projects')} moreLabel={tt.cta.allProjects} />
+  )}
+
+  <section class="section section--alt" aria-labelledby="h-process">
+    <div class="container">
+      <div class="head-block">
+        <h2 class="h2" id="h-process">{c.process.title}</h2>
+      </div>
+      <ProcessSteps locale={locale} />
+      <p class="process-more"><a class="link-arrow" href={path(locale, 'process')}>{c.process.more}</a></p>
+    </div>
+  </section>
+
+  <CtaBand locale={locale} />
+</Base>
+
+<style>
+  .facts { border-block: 1px solid var(--line); }
+  .facts__list { list-style: none; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+  .facts__list li { padding: 16px 12px 16px 0; font-size: var(--step--1); color: var(--text-2); border-bottom: 1px solid var(--line); }
+  .facts__list li:nth-last-child(-n + 2) { border-bottom: 0; }
+  @media (min-width: 960px) {
+    .facts__list { grid-template-columns: repeat(6, 1fr); }
+    .facts__list li { border-bottom: 0; padding: 22px 18px; border-left: 1px solid var(--line); }
+    .facts__list li:first-child { border-left: 0; padding-left: 0; }
+  }
+  .windows-feature__grid, .heritage-row__grid { display: grid; gap: clamp(28px, 5vw, 88px); align-items: center; }
+  .windows-feature__media { aspect-ratio: 4 / 5; }
+  .windows-feature__text { display: grid; gap: 1.5rem; }
+  .windows-feature__text .h1 { max-width: 12ch; }
+  .heritage-row__text { display: grid; gap: 1.25rem; justify-items: start; }
+  .heritage-row__media { aspect-ratio: 3 / 2; }
+  @media (min-width: 960px) {
+    .windows-feature__grid { grid-template-columns: 6fr 5fr; }
+    .heritage-row__grid { grid-template-columns: 5fr 7fr; }
+  }
+  .process-more { margin-top: 2rem; }
+</style>

@@ -3,8 +3,8 @@
 Website for **DRVENO**, a family woodworking atelier in Serbia with consultation in Switzerland.
 It is written in **English, German (Swiss) and Serbian (Latin script)**.
 
-This is a **plain static website**: ready-made HTML, CSS, JavaScript and images.
-There is no build step, and no Node.js or other software to install.
+The site you host is **plain static HTML**: ready-made HTML, CSS, JavaScript and images at the root of this folder.
+Viewing or hosting it needs no build step and no Node.js. The pages are generated from `source/` (see "Changing the site").
 
 ## Look at it
 
@@ -21,7 +21,7 @@ Upload the folder's contents to any web host. The `index.html` at the root is th
 |---|---|
 | **Netlify** (recommended) | *Add new site → Import from GitHub → this repository*. There is no build command, and the site is published from the repository root (already set in `netlify.toml`). Forms, redirects and caching headers work automatically. |
 | GitHub Pages | *Settings → Pages → Deploy from branch → `main` / root*. The site works, but GitHub Pages ignores `_redirects` and `_headers`, and the forms need another backend (see "Forms" below). |
-| Any other host (FTP, cPanel…) | Upload everything except `README.md`, `netlify.toml` and the `.claude` folder. |
+| Any other host (FTP, cPanel…) | Upload everything except `README.md`, `netlify.toml`, and the `source/`, `docs/` and `.claude` folders. |
 
 ## What's where
 
@@ -32,16 +32,39 @@ en/  de/  sr/         one folder per language, one folder per page (…/index.ht
   en/work/<piece>/    de/arbeiten/<stück>/ sr/radovi/<komad>/
   en/projects/…       de/projekte/…        sr/projekti/…
   en/journal/…        de/journal/…         sr/iz-radionice/…
-css/site.css          all styling (colours are at the top, under :root)
+css/site.css          all styling (generated from source/src/styles/global.css)
 js/site.js            menu, language switch, cookie consent, forms, gallery, analytics
 assets/               images (each photo in several sizes and formats) and fonts
 sitemap.xml, robots.txt, 404.html, favicon.svg
 _redirects, _headers  web-server rules: localized 404 pages, redirects, caching (Netlify / Cloudflare)
+source/               the generator the pages are built from (never served; see below)
+docs/                 design notes and plans (never served)
 ```
 
 Every page exists three times, once per language. Text changes need to be made in each language's file.
 
-## Editing
+## Changing the site
+
+The HTML, `css/site.css` and `js/site.js` at the root are **generated** from `source/`. Lasting changes belong there:
+
+- Text: `source/src/i18n/` (page copy and interface text) and `source/src/content/` (pieces, projects, journal articles), all three languages side by side.
+- Colours and type: `source/src/styles/global.css` (the tokens at the top, under `:root`).
+- Contact details: `source/src/config/site.ts`.
+
+Then rebuild, which needs [Node.js](https://nodejs.org) 22 or newer:
+
+```sh
+cd source
+npm install      # once
+npm run site     # rebuilds the pages at the root
+bash scripts/verify.sh   # optional: the full test suite
+```
+
+The rebuild replaces the generated files and folders at the root, so a hand edit to them is overwritten next time. It never touches `source/`, `docs/`, `README.md`, `netlify.toml` or `.claude/`.
+
+## Quick edits without rebuilding
+
+For a quick fix you can edit the generated files directly, as below. Make the same change in `source/` too, or the next rebuild undoes it.
 
 **Text.** Open the page's `index.html` in any text editor (for example VS Code, or Notepad) and change the words between the tags. Do the same in the other two language versions. Each page also has a `<title>` and a `<meta name="description">` near the top: these are what Google shows.
 
@@ -79,7 +102,7 @@ Every page exists three times, once per language. Text changes need to be made i
 
 ## History
 
-Up to commit `867b73a` ("Support browsing the site from disk"), this site was generated with the Astro framework, with all translations in one place, automatic image resizing, a content editor and automated tests. If you ever want those conveniences back, that version can be restored from that commit. The pages here are exactly what it produced.
+The Astro generator from commit `867b73a` was restored into `source/` for the redesign. It now exports plain HTML with relative links, so the root still works from disk and on any host.
 
 ## Before launch
 
