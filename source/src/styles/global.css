@@ -271,6 +271,7 @@ p { text-wrap: pretty; }
 /* ---------- Forms (shared) ---------- */
 .field { display: grid; gap: 0.45rem; }
 .field + .field, .field-row + .field, .field + .field-row, .field-row + .field-row { margin-top: 1.4rem; }
+.field-row > .field + .field { margin-top: 0; }
 .field-row { display: grid; gap: 1.4rem; }
 @media (min-width: 640px) { .field-row { grid-template-columns: 1fr 1fr; } }
 .label { font-weight: 560; font-size: 0.9375rem; }
