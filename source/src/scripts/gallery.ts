@@ -21,7 +21,7 @@ export function initGalleries() {
       const left = track_.scrollLeft;
       let best = 0;
       slides.forEach((s, i) => { if (Math.abs(s.offsetLeft - track_.offsetLeft - left) < Math.abs(slides[best].offsetLeft - track_.offsetLeft - left)) best = i; });
-      index = best;
+      index = track_.scrollLeft + track_.clientWidth >= track_.scrollWidth - 2 ? slides.length - 1 : best;
       if (pos) pos.textContent = template.replace('{current}', String(index + 1)).replace('{total}', String(slides.length));
       if (prev) prev.disabled = index === 0;
       if (next) next.disabled = index >= slides.length - 1;

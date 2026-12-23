@@ -3,6 +3,8 @@ import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Hero from '../components/Hero.astro';
+import heroImg from '../assets/images/heritage-library.jpg';
 import { pages } from '../i18n/copy/pages';
 import { t, fmt } from '../i18n/ui';
 import { getProjects, entryLocales, projectPath, type PageEntry } from '../lib/pages';
@@ -25,13 +27,9 @@ const itemList = {
 };
 const schema = [webPage(origin, locale, { url: bc.url, name: c.meta.title, description: c.meta.description, type: 'CollectionPage', breadcrumbId: bc.id, mainEntity: { '@id': `${bc.url}#list` } }), bc.node, itemList];
 ---
-<Base locale={locale} pageType="projects" title={c.meta.title} description={c.meta.description} alternates={page.alternates} schema={schema} currentNav="projects">
+<Base locale={locale} pageType="projects" title={c.meta.title} description={c.meta.description} alternates={page.alternates} schema={schema} currentNav="projects" overlayHeader ogImage={heroImg}>
+  <Hero image={heroImg} alt="" eyebrow={c.eyebrow} title={c.title} lines={[c.text]} />
   <Breadcrumbs locale={locale} items={bc.items} />
-  <header class="container page-intro">
-    <span class="eyebrow">{c.eyebrow}</span>
-    <h1 class="h1">{c.title}</h1>
-    <p class="lead">{c.text}</p>
-  </header>
 
   <section class="section section--tight" aria-label={c.eyebrow}>
     <div class="container">

@@ -145,7 +145,7 @@ p { text-wrap: pretty; }
 .narrow { max-width: var(--narrow); }
 .section { padding-block: var(--space-section); }
 .section--tight { padding-block: calc(var(--space-section) * 0.6); }
-.section:not(.section--alt):not(.on-dark) + .section:not(.section--alt):not(.on-dark) { padding-top: 0; }
+.section:not(.section--alt):not(.on-dark) + .section:not(.section--alt):not(.on-dark):not(.cat-section) { padding-top: 0; }
 .section--alt { background: var(--paper-2); }
 .on-dark { background: var(--forest-2); color: var(--on-dark); }
 .on-dark .eyebrow, .on-dark .muted { color: var(--on-dark-muted); }
