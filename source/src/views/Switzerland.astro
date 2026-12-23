@@ -12,6 +12,8 @@ import { webPage, service } from '../lib/schema';
 import { originOf, trail } from '../lib/seo';
 import { site } from '../config/site';
 import heroImg from '../assets/images/switzerland.jpg';
+import introImg from '../assets/images/window-traditional.jpg';
+import Img from '../components/Img.astro';
 
 interface Props { page: Extract<PageEntry, { kind: 'static' }> }
 const { page } = Astro.props;
@@ -34,9 +36,12 @@ const schema = [webPage(origin, locale, { url: bc.url, name: c.meta.title, descr
   <Breadcrumbs locale={locale} items={bc.items} />
 
   <section class="section">
-    <div class="container grid-2 grid-2--wide-right">
-      <h2 class="h2 reveal">{c.intro.title}</h2>
-      <div class="prose reveal">{c.intro.text.map((p) => <p class="lead">{p}</p>)}</div>
+    <div class="container grid-2 grid-2--wide-left">
+      <div class="media media--4x3"><Img src={introImg} alt="" ratio={4 / 3} sizes="(min-width: 900px) 50vw, 100vw" /></div>
+      <div class="stack">
+        <h2 class="h2">{c.intro.title}</h2>
+        <div class="prose">{c.intro.text.map((p) => <p class="lead">{p}</p>)}</div>
+      </div>
     </div>
   </section>
 
